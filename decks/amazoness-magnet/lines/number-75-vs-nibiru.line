@@ -1,0 +1,30 @@
+title: Number 75 turns Nibiru into a draw for both players
+hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+opp_hand: Nibiru, the Primal Being
+
+steps:
+summon Forbidden Spell
+activate Forbidden Spell
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Princess
+activate Princess
+pick Call
+special Number 75
+pick Forbidden Spell; Princess
+expect summons 4
+activate Call
+pick Instant Kill
+option Add
+activate Instant Kill
+activate Instant Kill
+opp: activate Nibiru
+activate Number 75
+pick Princess; Forbidden Spell
+pick Tri-Mirror
+expect field: Number 75; Instant Kill
+activate Tri-Mirror

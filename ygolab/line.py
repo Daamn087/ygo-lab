@@ -82,8 +82,9 @@ class Line:
                 self.meta[key.strip()] = value.strip()
         if start := self.meta.get("start"):  # continue where another line ends
             base = Line(self.path.parent / start)
-            self.meta = base.meta | self.meta
-            self.steps = base.steps + self.steps
+            self.meta = base.meta | {"drop": 0} | self.meta
+            keep = len(base.steps) - int(self.meta.get("drop", 0))  # leave out the last steps of the start line
+            self.steps = base.steps[:keep] + self.steps
         self.deck = Deck(self.path.parent / self.meta["deck"])
 
     def cards(self, key):
@@ -111,7 +112,7 @@ class Run:
         self.chances, self.hit = 0, None
         self.log, self.responses, self.warnings = [], [], []
         self.i = 0
-        self.turn = 0
+        self.turn = self.turn_player = 0
         self.summons = [0, 0]
         self.chain = 0
         self.queue = None  # cards still to choose in a one-by-one selection
@@ -230,16 +231,21 @@ class Run:
     def show(self, p):
         return show(self.state(p))
 
-    def run_checks(self, options=None):
+    def run_checks(self, kind, player, options):
         """Checks look at the board while nothing is resolving."""
         while self.step and self.step.verb in CHECKS + ("note",):
             s = self.step
             if s.verb == "note":
                 self.say(f"-- {s.arg}")
             elif s.verb == "cannot":
-                for o in options or ():
-                    if o.con == s.player and self.fits(o, "activate " + s.arg if " " not in s.arg else s.arg):
+                if kind == "chain" and self.turn_player == s.player:
+                    return  # on the own turn only the open board shows everything that is legal
+                if player == s.player:
+                    if any(self.fits(o, s.arg) for o in options):
                         self.fail("this is legal", options)
+                elif kind == "chain":
+                    return  # wait until that player is asked
+                # the other player acts again, so this player had nothing legal at all
             else:
                 where, _, wanted = s.arg.partition(":")
                 self.check(s, where.split(), [w.strip() for w in wanted.split(";") if w.strip()])
@@ -323,7 +329,7 @@ class Run:
 
     def answer(self, kind, player, options, **k):
         if not self.chain and kind in ("idle", "battle", "chain"):
-            self.run_checks(options)
+            self.run_checks(kind, player, options)
             if not self.step:
                 self.done = True
                 return
@@ -387,6 +393,8 @@ class Run:
         self.fail(f"answer yes or no: {text}")
 
     def on_option(self, player, options, s):
+        if len(options) == 1 and not (s and s.verb == "option"):
+            return self.reply(struct.pack("<i", 0))
         if s and s.verb == "option" and s.player == player:
             hits = [n for n, t in enumerate(options) if s.arg.lower() in t.lower()]
             if len(hits) == 1:
@@ -616,7 +624,8 @@ class Run:
     def m40(self, r):  # MSG_NEW_TURN
         self.turn += 1
         self.summons = [0, 0]
-        self.say(f"== Turn {self.turn}, {'you' if r('B') == 0 else 'opponent'}")
+        self.turn_player = r("B")
+        self.say(f"== Turn {self.turn}, {'opponent' if self.turn_player else 'you'}")
 
     def m50(self, r):  # MSG_MOVE
         c = r("I")

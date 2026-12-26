@@ -1,5 +1,6 @@
 import argparse
 import sys
+from pathlib import Path
 
 from . import carddb
 
@@ -60,14 +61,21 @@ def cmd_deck(a):
         print(deck.ydk(d), end="")
         return
     print(f"Main {d.main.total()}, Extra {d.extra.total()}, Side {d.side.total()}")
-    issues = legality.check(d)
-    print("\n".join(issues) or "Legal in the TCG today")
+    problems, waiting = legality.check(d)
+    print("\n".join(problems + waiting) or "Legal in the TCG today")
+    if waiting and not problems:
+        print("Legal once the announced cards are out")
 
 
 def cmd_import(a):
     from . import legality
 
-    print(legality.from_duelingbook(a.id), end="")
+    text = legality.from_duelingbook(a.id)
+    if not a.into:
+        print(text, end="")
+        return
+    legality.replace_list(Path(a.into), text)
+    cmd_deck(argparse.Namespace(file=a.into, ydk=False))
 
 
 def cmd_odds(a):
@@ -85,7 +93,7 @@ def cmd_play(a):
         try:
             line = Line(path)
             run = Run(line, verbose=a.verbose).play()
-        except LineError as e:
+        except (LineError, ValueError) as e:
             print(f"STOPPED {e}")
             failed += 1
             continue
@@ -99,21 +107,28 @@ def cmd_play(a):
             if run.turn > 1:
                 print("Opponent\n" + show(run.final[1]))
         if a.replay:
-            with open(a.replay, "wb") as f:
-                f.write(build(run.decks, run.responses))
-            print(f"replay: {a.replay}")
+            out = Path(a.replay)
+            if out.is_dir():
+                out /= f"ygo-lab {line.path.parent.parent.name} {line.path.stem}.yrp"
+            out.write_bytes(build(run.decks, run.responses))
+            print(f"replay: {out}")
     sys.exit(bool(failed))
 
 
 def cmd_interrupt(a):
     from .line import Line, interruptions
 
-    line = Line(a.line)
-    for hit, stopped, board, summons in interruptions(line, a.card):
-        print(f"\nafter: {hit}\n  " + (f"line stops at: {stopped}" if stopped else "line still works"))
-        for zone in ("field", "set", "hand"):
-            names = [n for n, _ in board[zone]] if zone == "field" else board[zone]
-            print(f"  {zone}: {'; '.join(names) or '-'}")
+    groups = {}
+    for hit, stopped, board, _ in interruptions(Line(a.line), a.card):
+        zones = [("field", [n for n, _ in board["field"]]), ("set", board["set"]), ("hand", board["hand"])]
+        result = "\n".join(f"  {z}: {'; '.join(sorted(names)) or '-'}" for z, names in zones)
+        groups.setdefault((stopped, result), []).append(hit)
+    for (stopped, result), hits in groups.items():
+        print("\nused after:")
+        print("\n".join(f"  * {h.splitlines()[0][:110]}" for h in hits))
+        print((f"the line stops at: {stopped}" if stopped else "the line still works") + "\n" + result)
+    if not groups:
+        print("The card can never be used against this line.")
 
 
 def main():
@@ -141,7 +156,7 @@ def main():
     for opt in ("level", "link", "atk"):
         q.add_argument("--" + opt, help="4, <=4, >=4 or 3-5" + (", also for ranks" if opt == "level" else ""))
     q.add_argument("--def", dest="defense")
-    q.add_argument("--upcoming", action="store_true", help="also cards without a TCG release")
+    q.add_argument("--upcoming", action="store_true", help="also cards of announced TCG sets")
     q.add_argument("--all", action="store_true", help="also forbidden and OCG-only cards")
     q.add_argument("--short", action="store_true")
     q.add_argument("--limit", type=int, default=25)
@@ -154,7 +169,9 @@ def main():
     q = add("deck", cmd_deck, "check a deck.txt for size and legality")
     q.add_argument("file")
     q.add_argument("--ydk", action="store_true", help="print it as an EDOPro deck")
-    add("import", cmd_import, "print a DuelingBook deck as deck.txt").add_argument("id")
+    q = add("import", cmd_import, "read a public DuelingBook deck")
+    q.add_argument("id")
+    q.add_argument("--into", help="replace the list in this deck.txt, keep its groups")
 
     q = add("odds", cmd_odds, "exact opening odds")
     q.add_argument("file")
@@ -165,7 +182,7 @@ def main():
     q.add_argument("lines", nargs="+")
     q.add_argument("-v", "--verbose", action="store_true", help="also show effects the line does not use")
     q.add_argument("-q", "--quiet", action="store_true", help="only the result")
-    q.add_argument("--replay", help="write an EDOPro replay to this file")
+    q.add_argument("--replay", help="write an EDOPro replay to this file, or one per line into this folder")
 
     q = add("interrupt", cmd_interrupt, "a line against one hand trap, at every point where it can be used")
     q.add_argument("line")

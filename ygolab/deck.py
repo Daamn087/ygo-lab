@@ -57,7 +57,7 @@ def code(name):
         card = carddb.get(name)
         c = card and ignis.find(card["name"], card["id"])
     if c is None:
-        raise ValueError(f"the engine has no card named {name!r}")
+        raise ValueError(f"the engine has no card named {name!r}, the full name is needed")
     return c
 
 

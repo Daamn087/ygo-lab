@@ -1,0 +1,54 @@
+# https://www.duelingbook.com/deck?id=21427991 (Amazoness K9)
+
+[main]
+3 Amazoness War Chief
+3 Amazoness Spellcaster - Forbidden Spell Dance
+1 Amazoness Princess
+2 Amazoness Fighter - Instant Kill Dance
+1 Reinforcement of the Army
+3 Harpie Lady - Alluring Dance
+1 Elegant Tri-Mirror
+3 Amazoness Call
+1 Harpie & Amazoness Rakshasa Formation
+3 Amazoness Dramatic Rescue
+3 Infinite Impermanence
+3 Ash Blossom & Joyous Spring
+3 Dominus Purge
+3 Mulcharmy Fuwalos
+1 Droll & Lock Bird
+3 K9-17 Izuna
+1 K9-ØØ Lupis
+1 K9-66a Jokul
+1 K9-66b Lantern
+
+[extra]
+1 Amazoness Swordmaster
+1 Amazoness Augusta
+1 Faisan, Hunting Scout of the Deep Forest
+1 I:P Masquerena
+1 S:P Little Knight
+1 Knightmare Unicorn
+1 Accesscode Talker
+1 Number 75: Bamboozling Gossip Shadow
+1 Evilswarm Exciton Knight
+1 K9-17 "Ripper"
+1 N.As.H. Knight
+1 Number 104: Masquerade
+1 CXyz N.As.Ch. Knight
+1 Number C104: Umbral Horror Masquerade
+1 Vallon, the Super Psy Skyblaster
+
+[side]
+1 K9-X "Werewolf"
+1 Amazoness Pet Liger King
+1 Revolution Synchron
+1 Fiendsmith Engraver
+1 K9-X Forced Release
+1 Elegant Tri-Mirror
+1 "A Case for K9"
+1 Fiendsmith's Requiem
+1 Pot of Prosperity
+1 Ghost Ogre & Snow Rabbit
+1 Imperial Princess Quinquery
+1 Infinitrack River Stormer
+1 CXyz Hope Chaos Barian Dragon

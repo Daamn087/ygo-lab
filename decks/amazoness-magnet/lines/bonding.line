@@ -1,0 +1,47 @@
+title: Bonding alone, second Bonding still found for their turn
+hand: Bonding; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+
+steps:
+activate Bonding
+pick Linear
+special Linear
+pick Sigma Plus; Beta
+activate Sigma Plus
+pick Beta
+option Special Summon
+activate Beta
+pick Sigma Minus
+activate Sigma Minus
+pick Plasma
+pick Beta
+activate Plasma
+pick Bonding
+special Arsenal Falcon
+pick Linear; Plasma
+activate Arsenal Falcon
+pick Linear
+pick Alluring
+activate Alluring
+pick Dramatic Rescue
+set Dramatic Rescue
+activate Dramatic Rescue
+pick Alluring
+pick Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Dramatic Rescue
+activate Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; Instant Kill
+activate Swordmaster
+pick Princess
+activate Princess
+pick Rakshasa
+special I:P
+pick Arsenal Falcon; Princess
+set Rakshasa
+set Bonding
+expect field: Swordmaster; I:P
+expect set: Dramatic Rescue; Rakshasa; Bonding

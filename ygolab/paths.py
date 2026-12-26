@@ -11,3 +11,5 @@ CARDS = DATA / "cards.json"   # YGOPRODeck
 RULINGS_CACHE = DATA / "rulings"
 DECKS = ROOT / "decks"
 RULINGS = ROOT / "rulings"
+SETS = ROOT / "sets"
+UPCOMING = SETS / "upcoming.json"  # announced TCG sets that the card data does not know yet

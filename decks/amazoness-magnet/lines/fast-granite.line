@@ -1,0 +1,22 @@
+title: Granite on the 4th summon, before Nibiru is live
+hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+
+steps:
+summon Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick Forbidden Spell
+pick Alluring
+activate Alluring
+pick Dramatic Rescue
+special Gallant Granite
+pick Instant Kill; Alluring
+expect summons 4
+activate Gallant Granite
+pick Instant Kill
+pick Linear
+expect hand has: Linear; Dramatic Rescue; Forbidden Spell

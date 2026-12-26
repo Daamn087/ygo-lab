@@ -1,0 +1,34 @@
+title: Nibiru on the finished board, then the Set cards on their turn
+start: spellcaster.line
+drop: 2
+opp_hand: Nibiru, the Primal Being; Goblindbergh; Neo-Spacian Grand Mole
+
+steps:
+opp: activate Nibiru
+end
+expect field: Primal Being Token
+expect set: Dramatic Rescue; Rakshasa; Bonding
+opp: summon Goblindbergh
+opp: activate Goblindbergh
+opp: pick Grand Mole
+activate Dramatic Rescue @gy
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Dramatic Rescue
+note Rakshasa first: with the Token, Flux and Plasma on board there is no zone left to steal into
+activate Rakshasa
+pick Swordmaster
+yes
+option 2+
+pick Nibiru
+activate Bonding
+option Fusion
+pick Flux
+pick Linear; Beta
+activate Flux
+pick Instant Kill; Goblindbergh
+activate Dramatic Rescue @set
+pick Grand Mole
+pick War Chief
+opp: expect field:

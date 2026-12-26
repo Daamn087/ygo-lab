@@ -5,7 +5,7 @@ import urllib.parse
 import urllib.request
 from functools import cache
 
-from .paths import CARDS, DATA
+from .paths import CARDS, DATA, UPCOMING
 
 API = "https://db.ygoprodeck.com/api/v7/"
 LIMITS = {"Forbidden": 0, "Banned": 0, "Limited": 1, "Semi-Limited": 2}
@@ -58,9 +58,25 @@ def limit(c):
     return LIMITS.get((c.get("banlist_info") or {}).get("ban_tcg"), 3)
 
 
+@cache
+def announced():
+    return json.loads(UPCOMING.read_text())
+
+
+def upcoming_set(c):
+    """(set, TCG date) for a card of an announced TCG set, found by its pre-release number."""
+    beta = misc(c).get("beta_id") or 0
+    for name, s in announced().items():
+        if s["beta_ids"][0] <= beta <= s["beta_ids"][1] and not tcg_date(c):
+            return name, s["tcg_date"]
+    return None
+
+
 def status(c):
     """(copies you may play in the TCG today, readable label)."""
     date = tcg_date(c)
+    if not date and (coming := upcoming_set(c)):
+        return 0, f"TCG from {coming[1]} in {coming[0]}"
     if not date:
         when = f", OCG since {misc(c)['ocg_date']}" if misc(c).get("ocg_date") else ""
         return 0, "not released in the TCG" + when
@@ -118,7 +134,7 @@ def find(text=(), without=(), name=None, kind=None, attribute=None, race=None, a
         if c["type"] in ("Token", "Skill Card"):
             continue
         if not everything:
-            ok = status(c)[0] > 0 or (upcoming and not tcg_date(c))
+            ok = status(c)[0] > 0 or (upcoming and upcoming_set(c) is not None)
             if not ok:
                 continue
         if name and not re.search(name, c["name"], re.I):

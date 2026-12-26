@@ -1,0 +1,55 @@
+# Amazoness Magnet
+
+Candidate for YCS Utrecht (Feb 5-7 2027), after Immortal Phoenix (Jan 28 2027). List: `deck.txt`, from https://www.duelingbook.com/deck?id=21428373. Everything below is untested in real games.
+
+## Idea
+The Amazoness cards are the main engine because they play through interruption best. The Magnet package is as small as possible: Beta, both Sigmas, 1 Linear, 2 Magnet Bonding. The two halves reach each other:
+- **Amazoness to Magnet:** two Level 4s (Fighter + Alluring Dance, or two Fighters) make Gallant Granite, which adds Linear.
+- **Magnet to Amazoness:** Linear + Plasma make Raidraptor - Arsenal Falcon, which Summons Alluring Dance from the Deck. This is the backup when the first starter is stopped, and it does not use the Normal Summon.
+
+## End board, in this order of importance
+1. Dramatic Rescue Set (always search it first)
+2. Rakshasa Formation Set
+3. Extra bodies go into I:P Masquerena. Make W:P Fancy Ball from her on their turn, because its negate only works in the turn it is Summoned.
+
+## Lines, all played on the engine
+| File | Start | Ends on |
+|---|---|---|
+| `spellcaster`, `war-chief` | one card | Swordmaster, Squeeze, I:P, Set Rescue + Rakshasa + Bonding |
+| `dance` | one card | Swordmaster, Squeeze, Granite, the same 3 Set cards |
+| `fighter`, `princess` | one card | Swordmaster, I:P, Set Rescue + Rakshasa |
+| `fighter-returns` | one Fighter | Swordmaster, Squeeze, Granite, Set Rescue + Bonding. **Ruling unclear in the TCG** |
+| `linear`, `bonding` | one card, no Normal Summon | Swordmaster, I:P, Set Rescue + Rakshasa + Bonding, Alluring Dance in hand |
+| `number-75` | one Spellcaster | Number 75 on Summon 4, then Swordmaster, Squeeze, Granite, Set Rescue + Bonding |
+| `fast-granite` | one Spellcaster | Granite on Summon 4 with Linear and Rescue in hand |
+| `spellcaster-their-turn` | full board | clears two monsters and two backrow |
+| `nibiru-at-the-end` | full board | after Nibiru the 3 Set cards still clear their field and take Nibiru |
+| `number-75-vs-nibiru` | | Number 75 turns Nibiru into a draw for both |
+| `purge-from-hand` | | Purge locks I:P, Plasma unlocks her |
+
+## Good to know
+- War Chief as the starter keeps the Normal Summon free. Prefer him over Spellcaster if you hold both.
+- Squeeze also triggers when the opponent Special Summons from the hand, so Fighter is not always needed.
+- Watch the zones on their turn. Fighter + Flux + a revived Plasma fill the field, and then Rescue and Rakshasa are off.
+- With Bonding Set and Linear still under Squeeze, use Squeeze first so that Flux has materials.
+- After a late Nibiru, use Rakshasa before Flux, so that there is a zone to steal into.
+
+## Open
+- Judge question: Fighter returned to the hand (see `rulings/amazoness-magnet.md`).
+- 2 Magnet Bonding or 2 Linear: Bonding keeps Flux when it is the starter, Linear needs no search. Track hands where the first Amazoness starter was stopped.
+- Non-engine for the meta, and the whole Side Deck.
+
+## Rejected
+| Idea | Why |
+|---|---|
+| Tellusion the Magna Warrior | feels like a brick and is not needed |
+| Odd-Eyes Absolute into Vortex | only works with an Amazoness Pendulum brick in the Deck |
+| Second Arsenal Falcon line | the first Falcon already does the same, no reason to repeat it |
+| Jinzo trap lock | traps are no threat when going first |
+| Making W:P on the own turn | the negate is gone by the time it matters |
+
+## Ideas not tried yet
+- Topologic Bomber Dragon: every Special Summon on their turn (Rescue, Fighter, Rakshasa) wipes the field, own monsters in Main Monster Zones too.
+- Speedroid Terrortop into Invoker as an extra way to Fighter, good with Number 75.
+- Elegant Tri-Mirror in the GY fuses with hand traps: Droll or Veiler + Alluring Dance = Possessed Destiny - Wynn; Ghost Ogre + an Xyz = Axon Kicker Oracle; Nibiru + War Chief = Flux Ochsenfeld.
+- Guide for the pure Amazoness part: Trif Gaming, https://www.youtube.com/watch?v=Hgg0o1O-I9s

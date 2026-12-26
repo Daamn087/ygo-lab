@@ -1,8 +1,8 @@
-# https://www.duelingbook.com/deck?id=21428373 (Dec 26 2026). The Side Deck is a scratch pad.
+# https://www.duelingbook.com/deck?id=21428373 (Amazoness Magnet Warrior)
 
 [main]
 3 Amazoness War Chief
-3 Amazoness Spellcaster - Forbidden Spell Dance
+2 Amazoness Spellcaster - Forbidden Spell Dance
 1 Amazoness Princess
 2 Amazoness Fighter - Instant Kill Dance
 1 Reinforcement of the Army
@@ -17,8 +17,8 @@
 3 Mulcharmy Fuwalos
 2 Ghost Ogre & Snow Rabbit
 1 Droll & Lock Bird
-2 Conduction Warrior Linear Magnum Plus Minus
-1 Magnet Bonding
+1 Conduction Warrior Linear Magnum Plus Minus
+2 Magnet Bonding
 1 Magnet Warrior Sigma Plus
 1 Magnet Warrior Sigma Minus
 1 Beta The Electromagnet Warrior
@@ -34,10 +34,10 @@
 1 Knightmare Unicorn
 1 W:P Fancy Ball
 1 Accesscode Talker
-1 Gallant Granite
-1 Squeeze, the Full Moon of Raise Moon - JACKPOT!
 1 Number 75: Bamboozling Gossip Shadow
+1 Gallant Granite
 1 Evilswarm Exciton Knight
+1 Squeeze, the Full Moon of Raise Moon - JACKPOT!
 1 Raidraptor - Arsenal Falcon
 
 [side]

@@ -1,0 +1,45 @@
+title: One Fighter, bigger board. Needs a judge's answer: does "return to the hand" count as "added to your hand"?
+hand: Instant Kill; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+
+steps:
+summon Instant Kill
+activate Instant Kill
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick Instant Kill
+pick Forbidden Spell
+activate Forbidden Spell
+activate Instant Kill @hand
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Swordmaster
+pick Instant Kill
+special Gallant Granite
+pick Instant Kill; Instant Kill
+activate Gallant Granite
+pick Instant Kill
+option Deck
+pick Linear
+special Linear
+pick Sigma Plus; Beta
+activate Sigma Plus
+pick Beta
+option Special Summon
+activate Beta
+pick Sigma Minus
+activate Sigma Minus
+pick Plasma
+pick Beta
+activate Plasma
+pick Bonding
+special Squeeze
+pick Linear; Plasma
+set Bonding
+expect field: Swordmaster; Squeeze; Granite
+expect set: Dramatic Rescue; Bonding
+expect summons 11

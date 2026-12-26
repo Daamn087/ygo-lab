@@ -1,0 +1,29 @@
+title: Purge from hand turns I:P off, but not while Plasma makes it EARTH
+start: spellcaster.line
+hand: Forbidden Spell; Dominus Purge; Ash Blossom; Fuwalos; Droll
+opp_hand: Reinforcement of the Army; Neo-Spacian Grand Mole; Mystical Space Typhoon
+opp_deck: Goblindbergh; Goblindbergh
+
+steps:
+end
+opp: activate Reinforcement
+activate Dominus Purge
+opp: set Mystical Space
+opp: summon Grand Mole
+cannot activate I:P
+activate Dramatic Rescue @gy
+pick Instant Kill
+activate Instant Kill
+activate Squeeze
+pick Linear; Plasma
+pick Grand Mole; Mystical Space
+activate Bonding
+option Fusion
+pick Flux
+pick Linear; Beta
+activate Flux
+pick Plasma
+note Plasma makes every face-up monster EARTH, so I:P is no longer a DARK monster
+activate I:P
+pick Accesscode
+pick Squeeze; Flux
