@@ -13,14 +13,16 @@ def cards():
     """{passcode: row}. Later files win, so pre-release data can be replaced by released data."""
     out = {}
     files = sorted(CDB.glob("prerelease-*.cdb")) + sorted(CDB.glob("release-*.cdb")) + [CDB / "cards.cdb"]
+    # old versions of cards for Goat Format, for example "Sangan (GOAT)"
+    old = [CDB / "goat-entries.cdb", CDB / "cards-unofficial.cdb"]
     strs = ",".join(f"t.str{i}" for i in range(1, 17))
-    for f in files:
+    for f in old + files:
         if "rush" in f.name:
             continue
         db = sqlite3.connect(f"file:{f}?mode=ro", uri=True)
         for r in db.execute(
             f"select d.id,d.alias,d.setcode,d.type,d.atk,d.def,d.level,d.race,d.attribute,t.name,t.desc,{strs} "
-            "from datas d join texts t using(id)"
+            "from datas d join texts t using(id)" + (" where d.ot = 8" if f in old else "")
         ):
             out[r[0]] = dict(
                 id=r[0], alias=r[1], setcode=r[2] & 0xFFFFFFFFFFFFFFFF, type=r[3], atk=r[4], defense=r[5],

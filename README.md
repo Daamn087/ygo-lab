@@ -45,6 +45,7 @@ Your decks belong to you, and other people's decks to them. The details are in `
 | Does the combo work? | `./lab play decks/amazoness-magnet/lines/spellcaster.line` |
 | What does Ash do to it? | `./lab interrupt decks/amazoness-magnet/lines/spellcaster.line "Ash Blossom"` |
 | Watch it in EDOPro | `./lab play … --replay my-line.yrp`, then put the file in EDOPro's `replay` folder |
+| Play against my AI | Host a LAN room in EDOPro, then `./lab duel join decks/amazoness-magnet/deck.txt`. See `docs/duel.md` |
 | What does a set mean for us? | `./lab set "Immortal Phoenix"` |
 | New cards, texts, banlist | `./lab update` |
 
@@ -59,5 +60,6 @@ Your decks belong to you, and other people's decks to them. The details are in `
 - `sets/`: announced sets. Reports from `./lab update` land in `sets/changes/` and stay on your machine
 - `docs/replays.md`: how to review a DuelingBook replay
 - `docs/lines.md`: how to write a combo line
+- `docs/duel.md`: how the AI plays a live duel in EDOPro
 - `AGENTS.md`: how agents work here
 - `ygolab/`: the code, `tests/`: `python3 -m unittest`
