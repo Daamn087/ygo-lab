@@ -3,10 +3,10 @@
 DuelingBook can ask for a human check before it shows a replay, so the player gets the data and the agent does the rest. The agent never clicks that check. No login is needed. The data has every logged move with its second, the chat, and the hands of both players.
 
 ## Get the data
-**With a bookmark.** Create a bookmark with this as its address:
+**With a bookmark.** Create a bookmark with this as its address. It has no spaces on purpose: copying from a terminal can swallow them, and Chrome does not report broken bookmarks. Agents put it into the clipboard with `grep '^javascript:' docs/replays.md | tr -d '\n' | pbcopy`.
 
 ```
-javascript:(()=>{const n=typeof replay_arr=='undefined'?[]:[...new Set([...previous_plays,...replay_arr])];if(!n.length)return alert('Open a DuelingBook replay and wait until it has loaded, then click again');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({id:duelId,player1:{username:player1.username},player2:{username:player2.username},plays:n})],{type:'application/json'}));a.download='duelingbook-'+duelId+'.json';a.click()})()
+javascript:((n,a)=>{try{n=typeof(replay_arr)=='undefined'?[]:[...new(Set)([...previous_plays,...replay_arr])];if(!n.length){alert('No\u0020replay\u0020loaded\u0020yet.\u0020Wait\u0020until\u0020it\u0020starts,\u0020then\u0020click\u0020again.');return}a=document.createElement('a');a.href=URL.createObjectURL(new(Blob)([JSON.stringify({id:duelId,player1:{username:player1.username},player2:{username:player2.username},plays:n})],{type:'application/json'}));a.download='duelingbook-'+duelId+'.json';document.body.append(a);a.click();a.remove()}catch(e){alert('Bookmark\u0020error:\u0020'+e)}})()
 ```
 
 Open the replay, do the human check if one appears, and click the bookmark once the replay has started. The data lands in the Downloads folder. Click before you fast-forward or skip a game: fast-forward loses chat lines, and skipping loses the moves of that game. Reloading the page brings everything back.
