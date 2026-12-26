@@ -2,7 +2,7 @@
 
 Owner: Philipp.
 
-Candidate for YCS Utrecht (Feb 5-7 2027), after Immortal Phoenix (Jan 28 2027). List: `deck.txt`, from https://www.duelingbook.com/deck?id=21428373. Everything below is untested in real games.
+Candidate for YCS Utrecht (Feb 5-7 2027), after Immortal Phoenix (Jan 28 2027). List: `deck.txt`, from https://www.duelingbook.com/deck?id=21428373. First real games: DuelingBook, Dec 25 2026, 2-2 against Elfnote Ars Magna.
 
 ## Idea
 The Amazoness cards are the main engine because they play through interruption best. The Magnet package is as small as possible: Beta, both Sigmas, 1 Linear, 2 Magnet Bonding. The two halves reach each other:
@@ -27,6 +27,7 @@ The Amazoness cards are the main engine because they play through interruption b
 | `spellcaster-their-turn` | full board | clears two monsters and two backrow |
 | `nibiru-at-the-end` | full board | after Nibiru the 3 Set cards still clear their field and take Nibiru |
 | `number-75-vs-nibiru` | | Number 75 turns Nibiru into a draw for both |
+| `dodge-imperm` | Spellcaster + Alluring Dance | Dance chained to Impermanence, both searches resolve |
 | `purge-from-hand` | | Purge locks I:P, Plasma unlocks her |
 
 ## Good to know
@@ -35,6 +36,17 @@ The Amazoness cards are the main engine because they play through interruption b
 - Watch the zones on their turn. Fighter + Flux + a revived Plasma fill the field, and then Rescue and Rakshasa are off.
 - With Bonding Set and Linear still under Squeeze, use Squeeze first so that Flux has materials.
 - After a late Nibiru, use Rakshasa before Flux, so that there is a zone to steal into.
+
+## Matchups
+
+### Elfnote Ars Magna
+From a review of four games with Philipp, Dec 26 2026. Card texts unless it says engine.
+- **Ash Blossom goes on the Finite and the Infinite by default on a small board.** It stops the search, usually for the Division and the Union, and the tripled ATK. The banish itself is cost and still happens. With a strong own board, waiting for Medius the Pure can be right.
+- That triple is a real kill: Medius + Finite into Purification Power Patron, then Mediclius with 9000 ATK (engine: 8600 damage into Spellcaster).
+- Do not save Ash for Medius for too long: with Ars Magna Academic Arcane Apparition Acropolis his effect cannot be negated, and the Corruption and the Purification searches it. Impermanence is dead there too.
+- Ghost Ogre belongs on the search of Ars Magna "Citrinitas": destroying it stops the effect. On Medius the effect still resolves.
+- S:P Little Knight alone survives the turn but does not win it: Medius attacks over her.
+- Elfnote Power Patron can be chained below a second effect, so Ash cannot reach its search.
 
 ## Open
 - 2 Magnet Bonding or 2 Linear: Bonding keeps Flux when it is the starter, Linear needs no search. Track hands where the first Amazoness starter was stopped.
