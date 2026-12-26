@@ -1,5 +1,7 @@
 # Amazoness K9
 
+Owner: Philipp.
+
 List: `deck.txt`, from https://www.duelingbook.com/deck?id=21427991. Paused: Philipp prefers the Magnet version (Dec 25 2026). Everything here is on paper, no line has been played on the engine.
 
 ## Bridges found between K9 and Amazoness (TCG)

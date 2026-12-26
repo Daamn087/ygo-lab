@@ -1,15 +1,35 @@
 # ygo-lab
 
-Philipp's Yu-Gi-Oh! deck research: exact card texts, rulings, combo lines played on the real EDOPro engine, and what we learned per deck. TCG only.
+Shared Yu-Gi-Oh! deck research: exact card texts, rulings, combo lines played on the real EDOPro engine, and what we learned per deck. TCG only.
 
-## Start
+![End board of a combo line, replayed in EDOPro](report/replay-end.png)
 
-```sh
-./lab setup          # once per machine: cards, engine and scripts (about 250 MB, stays in data/)
-./lab --help
-```
+## New here?
 
-Needs Python 3.10+ and git, nothing else.
+You mostly talk to your AI, and it uses the tools in this repo.
+
+1. Accept the GitHub invitation.
+2. Use an AI agent that **runs commands on your computer**, for example Claude Code, Codex or Cursor. A chat with only a GitHub connector can read the notes, but it cannot look up cards or play combos.
+3. You need git and Python 3.10 or newer, on macOS or Linux. **On Windows, do everything inside WSL.**
+4. Get the project:
+
+   ```sh
+   git clone https://github.com/Daamn087/ygo-lab.git
+   cd ygo-lab
+   ./lab setup      # cards, engine and scripts, about 250 MB, stays in data/
+   ```
+
+5. Open your AI in that folder and send this:
+
+   > Read AGENTS.md and follow it. I am new here: ask me what you need for my player file, create it, then help me add my first deck from this DuelingBook link: …
+
+Then just ask, for example:
+- "Is there a card that Special Summons a Winged Beast from the Deck?"
+- "Does this combo work, and what happens if they have Ash Blossom?"
+- "Make me a replay of it." To watch it, install EDOPro and put the file in its `replay` folder.
+- "That makes no sense, because …" Your AI saves the reason, so nobody gets the same bad idea again.
+
+Your decks belong to you, and other people's decks to them. The details are in `AGENTS.md` under "Working together".
 
 ## Everyday commands
 
@@ -31,10 +51,11 @@ Needs Python 3.10+ and git, nothing else.
 
 ## Folders
 
-- `decks/<name>/`: `deck.txt`, `README.md` (plan, what worked, what did not), `lines/*.line`
+- `players/<name>.md`: who plays here, and their preferences
+- `decks/<name>/`: `deck.txt`, `README.md` (owner, plan, what worked, what did not), `lines/*.line`
 - `rulings/`: our own rulings notes with a confidence label
 - `lessons.md`: what holds for every deck, and rejected ideas
-- `sets/`: announced sets and change reports
+- `sets/`: announced sets. Reports from `./lab update` land in `sets/changes/` and stay on your machine
 - `docs/lines.md`: how to write a combo line
 - `AGENTS.md`: how agents work here
 - `ygolab/`: the code, `tests/`: `python3 -m unittest`

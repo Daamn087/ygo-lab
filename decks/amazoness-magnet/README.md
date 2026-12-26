@@ -1,5 +1,7 @@
 # Amazoness Magnet
 
+Owner: Philipp.
+
 Candidate for YCS Utrecht (Feb 5-7 2027), after Immortal Phoenix (Jan 28 2027). List: `deck.txt`, from https://www.duelingbook.com/deck?id=21428373. Everything below is untested in real games.
 
 ## Idea

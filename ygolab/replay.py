@@ -10,7 +10,7 @@ LUA64, NEW, FLAGS64, EXTENDED = 0x10, 0x20, 0x100, 0x200
 SEED = (1, 2, 3, 4)
 
 
-def build(decks, responses, names=("Philipp", "Opponent"), when=None):
+def build(decks, responses, names=("Player", "Opponent"), when=None):
     out = bytearray()
     for n in names:
         out += struct.pack("<I", 1) + n[:19].encode("utf-16-le").ljust(40, b"\0")

@@ -1,6 +1,7 @@
 """Thin ctypes wrapper around ocgcore, the rules engine of EDOPro."""
 import ctypes as C
 import struct
+import platform
 import sys
 
 from . import ignis
@@ -56,8 +57,11 @@ class QueryInfo(C.Structure):
 
 
 def library():
-    names = {"darwin": "libocgcore.dylib", "win32": "ocgcore.dll"}
-    lib = C.CDLL(str(DELTA / "bin" / names.get(sys.platform, "libocgcore.so")))
+    if sys.platform == "darwin":
+        name = "libocgcore.dylib"
+    else:
+        name = "libocgcore.aarch64.so" if platform.machine() == "aarch64" else "libocgcore.so"
+    lib = C.CDLL(str(DELTA / "bin" / name))
     major, minor = C.c_int(), C.c_int()
     lib.OCG_GetVersion(C.byref(major), C.byref(minor))
     if major.value != VERSION[0]:

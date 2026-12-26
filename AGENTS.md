@@ -1,6 +1,22 @@
 # How to work in this repo
 
-Read `lessons.md` first, then the README of the deck in question. `README.md` lists the commands.
+Several players share this repo, each with their own AI agent.
+
+## Before you start
+1. Find out who you are working for: `gh api user --jq .login` or `git config user.name`, otherwise ask. Read `players/<name>.md`. If it does not exist, ask for their preferences (style, non-engine count, next event) and create it like `players/philipp.md`.
+2. `git pull --rebase`. If `data/` is missing: `./lab setup`. If it is older than about a week: `./lab update`.
+3. Read `lessons.md`, then the README of the deck in question. `README.md` lists the commands.
+
+If you cannot run commands (for example a chat with only a GitHub connector), you can read the notes, but you cannot look up cards or play lines. Say so, and call every new combo "on paper".
+
+## Working together
+- Every deck has an owner, named at the top of its README. Change the list, lines or notes of someone else's deck only through a pull request. To try your own version, copy the folder: `decks/<name>-<player>/`.
+- Your own decks, your player file and new entries in `rulings/` and `lessons.md` go straight to `main`, in small commits.
+- Changes to `ygolab/`, `tests/` or this file go through a pull request, with `python3 -m unittest` passing.
+- Put name and date behind every lesson and every ruling that a player confirmed.
+- Do not overwrite another player's lesson or ruling because yours disagrees. Add the other view next to it, mark a disputed ruling as Unclear, and tell your player.
+- Preferences of one player belong in `players/`, not in `lessons.md`, and do not apply to anyone else.
+- Never commit private data, passwords or tokens.
 
 ## Never from memory
 - Card text, legality and stats come from `./lab card` and `./lab find`, never from memory.
@@ -25,8 +41,8 @@ Before suggesting a line or a card, check it like a strong player:
 - Going first or second, and against which deck?
 
 ## Keep the knowledge current
-- Philipp says something does not work or makes no sense: write the idea, the reason and the scope (this deck or every deck) down right away, in the deck README or `lessons.md`.
+- Your player says something does not work or makes no sense: write the idea, the reason and the scope (this deck or every deck) down right away, in the deck README or `lessons.md`.
 - New ruling: one line in `rulings/` that starts with `- [Label]` and has the full card names, so `./lab card` finds it.
 - New working line: save it as a `.line` file with `expect` checks, so updates can test it again.
 - After a list change: `./lab import … --into …`, then play all lines of that deck.
-- Commit and push after each change. The repo is private.
+- Commit and push after each change, following "Working together".

@@ -1,4 +1,5 @@
 data/
+sets/changes/
 .venv/
 __pycache__/
 *.pyc

@@ -132,6 +132,8 @@ def cmd_interrupt(a):
 
 
 def main():
+    if sys.platform == "win32":
+        sys.exit("On Windows, run this inside WSL. EDOPro's Windows engine is 32-bit and does not load in normal Python.")
     p = argparse.ArgumentParser(prog="lab", description="Yu-Gi-Oh! deck research tools (TCG)")
     sub = p.add_subparsers(required=True, metavar="command")
 
