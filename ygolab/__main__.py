@@ -138,6 +138,8 @@ def cmd_duel(a):
         print(live.join(a.host, a.port, a.password, a.deck, a.name, a.second, a.timeout))
     elif a.action == "do":
         print(live.request(do="steps", steps=a.steps, why=a.why, timeout=a.timeout))
+    elif a.action == "watch":
+        print(live.watch(a.timeout))
     elif a.action == "say":
         print(live.request(do="say", text=a.text, timeout=0))
     else:
@@ -222,6 +224,7 @@ def main():
     q.add_argument("steps", nargs="+")
     q.add_argument("--why", help="the reason, for the duel log")
     action("wait", "wait until there is something to decide")
+    action("watch", "pass until the opponent does something that matters")
     action("show", "board and open decision")
     action("say", "write in the chat of the room").add_argument("text")
     action("quit", "surrender and leave")

@@ -17,6 +17,7 @@ Only play against people who know that an AI is in the seat. No public or ranked
 | `./lab duel join decks/x/deck.txt` | take a seat. `--host`, `--port`, `--password`, `--name`, `--second` |
 | `./lab duel do "summon A" "activate A" "pick B" --why "reason"` | one or more decisions |
 | `./lab duel wait`, `show` | wait for the next decision, or look at the board |
+| `./lab duel watch` | pass now and keep passing until an activation, Summon, attack, Battle Phase, End Phase or chat message |
 | `./lab duel say "text"` | chat in the room |
 | `./lab duel quit` | surrender and leave |
 

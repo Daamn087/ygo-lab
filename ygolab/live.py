@@ -84,8 +84,12 @@ class Seat(Run):
         if kind == 0x1:
             self.message(data[0], data[1:])
         elif kind == 0x2:
-            self.say("ERROR " + self.error(data))
-            self.over = data[0] != 2  # after a deck error the seat stays, the host can change the rules
+            text = self.error(data)
+            self.say("ERROR " + text)
+            if data[0] == 2:  # the host has to open a room with other rules, so tell them there
+                self.send(CHAT, text[:255].encode("utf-16-le") + b"\0\0")
+            else:
+                self.over = True
         elif kind == 0x3:  # rock paper scissors
             self.send(HAND_RESULT, bytes([random.randint(1, 3)]))
         elif kind == 0x4:
@@ -549,7 +553,11 @@ def serve(o):
             ready, _, _ = select.select([control] + ([link.sock] if link else []), [], [], 1)
             if link and link.sock in ready:
                 packets = link.read()
-                if packets is None:
+                if packets is None and not seat.table.turn:
+                    seat.say("the room was closed before the duel, waiting for the next one")
+                    link.sock.close()
+                    link = None
+                elif packets is None:
                     seat.say("the connection is closed")
                     seat.over = True
                 for p in packets or ():
@@ -611,6 +619,23 @@ def request(**ask):
             raise SystemExit("No duel is running. Start with: ./lab duel join")
         s.sendall(json.dumps(ask).encode() + b"\n")
         return s.makefile().read()
+
+
+# Worth a look before passing again. Setting a card, drawing and phases without a fight are not.
+EVENTS = (": CL", "Summon", "attacks", "-- Battle Phase", "-- End Phase", "== ", "STOPPED", "ERROR", " writes: ", "MY DECISION: ")
+
+
+def watch(timeout):
+    """Passes until something happens that could change the decision. Returns everything since the first pass."""
+    out, end = [], time.time() + timeout
+    while True:
+        text = request(do="steps", steps=["pass"], why="", timeout=max(1, end - time.time()))
+        events, _, question = text.partition("MY DECISION")
+        log = events.split("\n\nTurn ")[0]
+        out.append(log)
+        routine = "Chain? or 'pass'" in question.split("\n")[0] and not any(e in log for e in EVENTS)
+        if not routine or time.time() > end:
+            return "\n".join(out[:-1] + [text])
 
 
 def running():

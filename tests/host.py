@@ -54,7 +54,7 @@ def prompt_view(msg, d):
 class Table:
     """on_prompt(seat) is called whenever a Seat has to decide."""
 
-    def __init__(self, decks, seed=(1, 2, 3, 4), shuffle=True, orders=None):
+    def __init__(self, decks, seed=(1, 2, 3, 4), shuffle=True, orders=None, flags=E.FLAGS & ~E.PSEUDO_SHUFFLE):
         self.answers = []
         self.seats = [Seat(d, self.sender(p), f"P{p}") for p, d in enumerate(decks)]
         if orders is None:
@@ -62,8 +62,8 @@ class Table:
             if shuffle:  # the room shuffles, the engine does not
                 for main, _ in orders:
                     random.Random(repr(seed)).shuffle(main)
-        self.duel = E.Duel(orders, seed, flags=E.FLAGS & ~E.PSEUDO_SHUFFLE if shuffle else E.FLAGS)
-        self.rejected = False
+        self.duel = E.Duel(orders, seed, flags=flags if shuffle else E.FLAGS)
+        self.rejected, self.won = False, None
         for p, s in enumerate(self.seats):
             sizes = [len(x) for o in orders for x in o]
             s.message(4, struct.pack("<BIIHHHH", p, 8000, 8000, *sizes))
@@ -110,6 +110,9 @@ class Table:
                 owner, full, other = views(msg, d)
                 for p, s in enumerate(self.seats):
                     s.message(msg, full if owner is None or p == owner else other)
+                if msg == 5:  # the room ends the duel, the engine alone would go on
+                    self.won = d[0]
+                    return self
             if status == E.END or self.seats[0].table.turn > turns or self.duel.errors:
                 return self
             if status == E.AWAITING:

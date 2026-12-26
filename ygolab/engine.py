@@ -132,7 +132,7 @@ class Duel:
             d.link_marker, d.defense = c["defense"], 0
 
     def _load(self, ptr, name):
-        for folder in ("", "official", "pre-release", "unofficial"):
+        for folder in ("", "official", "pre-release", "unofficial", "goat", "pre-errata"):
             f = SCRIPTS / folder / name
             if f.exists():
                 data = f.read_bytes()
