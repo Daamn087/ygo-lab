@@ -1,22 +1,22 @@
 # DuelingBook replays
 
-DuelingBook asks for a human check before it shows a replay, so the player gets the data and the agent does the rest. The agent never clicks that check. No login is needed. The data has every logged move with its second, the chat, and the hands of both players.
+DuelingBook can ask for a human check before it shows a replay, so the player gets the data and the agent does the rest. The agent never clicks that check. No login is needed. The data has every logged move with its second, the chat, and the hands of both players.
 
 ## Get the data
-**With a bookmark (once set up, two clicks).** Create a bookmark with this as its address:
+**With a bookmark.** Create a bookmark with this as its address:
 
 ```
-javascript:(()=>{if(typeof loadReplayComplete!='function')return alert('Open a DuelingBook replay first');if(replay_loaded)return alert('Reload the page and click this before the human check');const f=loadReplayComplete;loadReplayComplete=s=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download='duelingbook-'+new URLSearchParams(location.search).get('id')+'.json';a.click();return f(s)};alert('Ready. Now do the human check.')})()
+javascript:(()=>{const n=typeof replay_arr=='undefined'?[]:[...new Set([...previous_plays,...replay_arr])];if(!n.length)return alert('Open a DuelingBook replay and wait until it has loaded, then click again');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({id:duelId,player1:{username:player1.username},player2:{username:player2.username},plays:n})],{type:'application/json'}));a.download='duelingbook-'+duelId+'.json';a.click()})()
 ```
 
-Open the replay, click the bookmark, do the human check. The data lands in the Downloads folder.
+Open the replay, do the human check if one appears, and click the bookmark once the replay has started. The data lands in the Downloads folder. Click before you fast-forward or skip a game: fast-forward loses chat lines, and skipping loses the moves of that game. Reloading the page brings everything back.
 
-**Without the bookmark.** Open the developer tools on the Network tab before the check, do the check, filter for `view-replay`, right-click it, Copy, Copy response.
+**Without the bookmark.** Open the developer tools on the Network tab, load the replay, filter for `view-replay`, right-click it, Copy, Copy response.
 
 ## Commands
 | Command | |
 |---|---|
-| `./lab db save [file]` | from the file, the clipboard, or the newest bookmark download. Prints games, winners and a self-check |
+| `./lab db save [file]` | from the file, a new bookmark download, or the clipboard. Prints games, winners and a self-check |
 | `./lab db show 88275272 4 --as Name` | game 4 as a timeline with boards, with only what that player could know |
 | `… --until 2032` | stop at this second and show the board, for one decision |
 | `… --open` | both hands and all Set cards |

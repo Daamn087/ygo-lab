@@ -69,11 +69,13 @@ class Timeline(unittest.TestCase):
 
 
 class Save(unittest.TestCase):
-    def test_newest_download_when_the_clipboard_has_something_else(self):
+    def test_a_new_download_wins_over_an_old_clipboard_but_only_once(self):
         folder = Path(tempfile.mkdtemp())
-        (folder / "duelingbook-1-7.json").write_text(json.dumps(GAME))
-        with mock.patch.multiple(db, clipboard=lambda: "hello", DOWNLOADS=folder, REPLAYS=folder / "out"):
+        (folder / "duelingbook-7.json").write_text(json.dumps(GAME))
+        copied = json.dumps(GAME | {"id": 8})
+        with mock.patch.multiple(db, clipboard=lambda: copied, DOWNLOADS=folder, REPLAYS=folder / "out"):
             self.assertEqual(db.save().name, "7.json")
+            self.assertEqual(db.save().name, "8.json")
 
     def test_anything_else_is_refused(self):
         f = Path(tempfile.mkdtemp()) / "x.json"

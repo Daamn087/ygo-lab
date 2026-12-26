@@ -41,12 +41,13 @@ def is_replay(text):
 
 
 def save(file=None):
-    """From a file, otherwise from the clipboard, otherwise the newest download of the bookmark in docs/replays.md."""
+    """From a file, otherwise a new download of the bookmark in docs/replays.md, otherwise the clipboard."""
+    if not file:
+        newest = max(DOWNLOADS.glob("duelingbook-*.json"), key=lambda f: f.stat().st_mtime, default=None)
+        last = max((f.stat().st_mtime for f in REPLAYS.glob("*.json")), default=0)
+        if newest and newest.stat().st_mtime > last:  # older ones are saved already
+            file = newest
     text = Path(file).expanduser().read_text() if file else clipboard()
-    if not file and not is_replay(text):
-        downloads = sorted(DOWNLOADS.glob("duelingbook-*.json"), key=lambda f: f.stat().st_mtime)
-        if downloads:
-            text = downloads[-1].read_text()
     if not is_replay(text):
         raise SystemExit("this is not the data of a replay. See docs/replays.md")
     path = REPLAYS / f"{json.loads(text)['id']}.json"
@@ -248,7 +249,7 @@ def timeline(replay, number, viewer=None, until=None):
 
 
 def summary(replay):
-    out = [f"{replay.players[0]} vs {replay.players[1]}, {replay.data.get('date')}, {len(replay.games)} games"]
+    out = [f"{' vs '.join(replay.players)}, {len(replay.games)} games"]
     for n, g in enumerate(replay.games, 1):
         for _ in g.run():
             pass
