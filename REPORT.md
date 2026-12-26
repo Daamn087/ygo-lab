@@ -34,7 +34,7 @@ Done, all steps. The EDOPro engine trial worked, including replays that open in 
 - K9 is only moved over. Its lines are still on paper.
 
 ## Questions for you
-1. Can you ask a judge: does "return to the hand" count as "added to your hand, except by drawing it" for Fighter? Until then: treat it as no.
+1. Can you ask a judge: does "return to the hand" count as "added to your hand, except by drawing it" for Fighter? **Answered by Philipp on Dec 26 2026: yes, it counts.**
 2. Your side deck still has the old parking-spot cards. Build it next? Suggestion: yes, against Elfnote, Angelechy and Toon.
 
 ## Next steps

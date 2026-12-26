@@ -17,8 +17,8 @@ The Amazoness cards are the main engine because they play through interruption b
 |---|---|---|
 | `spellcaster`, `war-chief` | one card | Swordmaster, Squeeze, I:P, Set Rescue + Rakshasa + Bonding |
 | `dance` | one card | Swordmaster, Squeeze, Granite, the same 3 Set cards |
-| `fighter`, `princess` | one card | Swordmaster, I:P, Set Rescue + Rakshasa |
-| `fighter-returns` | one Fighter | Swordmaster, Squeeze, Granite, Set Rescue + Bonding. **Ruling unclear in the TCG** |
+| `fighter`, `princess` | one card | Swordmaster, I:P, Set Rescue + Rakshasa. For Fighter this is the option when Rakshasa matters more |
+| `fighter-returns` | one Fighter | Swordmaster, Squeeze, Granite, Set Rescue + Bonding. Default for one Fighter |
 | `linear`, `bonding` | one card, no Normal Summon | Swordmaster, I:P, Set Rescue + Rakshasa + Bonding, Alluring Dance in hand |
 | `number-75` | one Spellcaster | Number 75 on Summon 4, then Swordmaster, Squeeze, Granite, Set Rescue + Bonding |
 | `fast-granite` | one Spellcaster | Granite on Summon 4 with Linear and Rescue in hand |
@@ -35,7 +35,6 @@ The Amazoness cards are the main engine because they play through interruption b
 - After a late Nibiru, use Rakshasa before Flux, so that there is a zone to steal into.
 
 ## Open
-- Judge question: Fighter returned to the hand (see `rulings/amazoness-magnet.md`).
 - 2 Magnet Bonding or 2 Linear: Bonding keeps Flux when it is the starter, Linear needs no search. Track hands where the first Amazoness starter was stopped.
 - Non-engine for the meta, and the whole Side Deck.
 
