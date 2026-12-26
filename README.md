@@ -40,6 +40,7 @@ Your decks belong to you, and other people's decks to them. The details are in `
 | How does it rule? | `./lab ruling "Magnet Bonding"`, `--with "other card"` |
 | Is this list legal? | `./lab deck decks/amazoness-magnet/deck.txt` |
 | Take over a DuelingBook list | `./lab import 21428373 --into decks/amazoness-magnet/deck.txt` |
+| What happened in a DuelingBook game? | `./lab db save`, then `./lab db show 88275272 1 --as Name`. See `docs/replays.md` |
 | How often do I open it? | `./lab odds decks/amazoness-magnet/deck.txt "amazoness_starter>=1 and non_engine>=1"` |
 | Does the combo work? | `./lab play decks/amazoness-magnet/lines/spellcaster.line` |
 | What does Ash do to it? | `./lab interrupt decks/amazoness-magnet/lines/spellcaster.line "Ash Blossom"` |
@@ -56,6 +57,7 @@ Your decks belong to you, and other people's decks to them. The details are in `
 - `rulings/`: our own rulings notes with a confidence label
 - `lessons.md`: what holds for every deck, and rejected ideas
 - `sets/`: announced sets. Reports from `./lab update` land in `sets/changes/` and stay on your machine
+- `docs/replays.md`: how to review a DuelingBook replay
 - `docs/lines.md`: how to write a combo line
 - `AGENTS.md`: how agents work here
 - `ygolab/`: the code, `tests/`: `python3 -m unittest`

@@ -78,6 +78,31 @@ def cmd_import(a):
     cmd_deck(argparse.Namespace(file=a.into, ydk=False))
 
 
+def cmd_db(a):
+    from . import db
+
+    if a.action == "save":
+        path = db.save(a.file)
+        print(f"{path}\n{db.summary(db.load(path))}")
+        return
+    replay = db.load(a.replay)
+    if not 1 <= a.game <= len(replay.games):
+        sys.exit(f"this replay has {len(replay.games)} games")
+    if a.action == "draft":
+        path, missing = db.draft(replay, a.game, Path(a.into) if a.into else db.REPLAYS / Path(a.replay).stem.split("-")[-1])
+        print(f"{path}\nA first guess: correct the steps, then ./lab play -v {path}")
+        for n in missing:
+            print(f"  not in the engine: {n}")
+        return
+    if not a.open and a.viewer not in replay.players:
+        sys.exit(f"whose view? --as {' or --as '.join(replay.players)}, or --open for both hands")
+    text, problems = db.timeline(replay, a.game, None if a.open else a.viewer, a.until)
+    print(text)
+    if problems:
+        print("\nThe board does not fit the log here, so do not trust it blindly after that:")
+        print("\n".join(problems) if a.open else f"  {len(problems)} places, --open shows them")
+
+
 def cmd_odds(a):
     from . import odds
 
@@ -174,6 +199,21 @@ def main():
     q = add("import", cmd_import, "read a public DuelingBook deck")
     q.add_argument("id")
     q.add_argument("--into", help="replace the list in this deck.txt, keep its groups")
+
+    q = add("db", cmd_db, "read a DuelingBook replay, see docs/replays.md")
+    actions = q.add_subparsers(dest="action", required=True, metavar="action")
+    q = actions.add_parser("save", help="save replay data from the clipboard or a file")
+    q.add_argument("file", nargs="?")
+    q = actions.add_parser("show", help="one game as a timeline, with only what one player could know")
+    q.add_argument("replay", help="number of the replay, or a file")
+    q.add_argument("game", type=int)
+    q.add_argument("--as", dest="viewer", help="DuelingBook name of the player whose view you want")
+    q.add_argument("--open", action="store_true", help="show both hands and all Set cards")
+    q.add_argument("--until", type=int, help="stop at this second and show the board")
+    q = actions.add_parser("draft", help="first version of a .line file, to play the game on the engine")
+    q.add_argument("replay")
+    q.add_argument("game", type=int)
+    q.add_argument("--into", help="folder, otherwise next to the saved replay")
 
     q = add("odds", cmd_odds, "exact opening odds")
     q.add_argument("file")
