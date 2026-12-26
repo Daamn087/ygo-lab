@@ -131,6 +131,21 @@ def cmd_interrupt(a):
         print("The card can never be used against this line.")
 
 
+def cmd_duel(a):
+    from . import live
+
+    if a.action == "join":
+        print(live.join(a.host, a.port, a.password, a.deck, a.name, a.second, a.timeout))
+    elif a.action == "do":
+        print(live.request(do="steps", steps=a.steps, why=a.why, timeout=a.timeout))
+    elif a.action == "watch":
+        print(live.watch(a.timeout))
+    elif a.action == "say":
+        print(live.request(do="say", text=a.text, timeout=0))
+    else:
+        print(live.request(do=a.action, timeout=a.timeout))
+
+
 def main():
     if sys.platform == "win32":
         sys.exit("On Windows, run this inside WSL. EDOPro's Windows engine is 32-bit and does not load in normal Python.")
@@ -189,6 +204,30 @@ def main():
     q = add("interrupt", cmd_interrupt, "a line against one hand trap, at every point where it can be used")
     q.add_argument("line")
     q.add_argument("card")
+
+    q = add("duel", cmd_duel, "play a live duel in an EDOPro room, see docs/duel.md")
+    actions = q.add_subparsers(dest="action", required=True, metavar="action")
+
+    def action(name, text):
+        q = actions.add_parser(name, help=text, description=text)
+        q.add_argument("--timeout", type=float, default=280, help="seconds until the command returns, the duel goes on")
+        return q
+
+    q = action("join", "take a seat in a room, also before it is open")
+    q.add_argument("deck")
+    q.add_argument("--host", default="127.0.0.1")
+    q.add_argument("--port", type=int, default=7911)
+    q.add_argument("--password", default="")
+    q.add_argument("--name", default="Fred")
+    q.add_argument("--second", action="store_true", help="go second after winning rock paper scissors")
+    q = action("do", "answer with one or more steps, like in a combo line")
+    q.add_argument("steps", nargs="+")
+    q.add_argument("--why", help="the reason, for the duel log")
+    action("wait", "wait until there is something to decide")
+    action("watch", "pass until the opponent does something that matters")
+    action("show", "board and open decision")
+    action("say", "write in the chat of the room").add_argument("text")
+    action("quit", "surrender and leave")
 
     a = p.parse_args()
     a.fn(a)
