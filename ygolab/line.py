@@ -349,7 +349,8 @@ class Run:
         return out
 
     def answer(self, kind, player, options, **k):
-        self.take_notes()
+        if kind not in ("place", "position"):  # these come before a card counts as activated or Summoned
+            self.take_notes()
         if not self.chain and kind in ("idle", "battle", "chain"):
             self.run_checks(kind, player, options)
             if not self.step:
