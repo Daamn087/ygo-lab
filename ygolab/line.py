@@ -36,8 +36,8 @@ class Reader:
 
 
 class Option:
-    def __init__(self, verb, code, reply, con=0, loc=0, desc=None):
-        self.verb, self.code, self.reply, self.con, self.loc = verb, code, reply, con, loc
+    def __init__(self, verb, code, reply, con=0, loc=0, desc=None, seq=0, param=0):
+        self.verb, self.code, self.reply, self.con, self.loc, self.seq, self.param = verb, code, reply, con, loc, seq, param
         self.text = ignis.describe(desc) if desc is not None else ""
 
     def __str__(self):
@@ -494,11 +494,11 @@ class Run:
         p = r("B")
         opts = []
         for n in range(r("I")):
-            c, con, loc, _, desc, _ = r("IBBIQB")
-            opts.append(Option("activate", c, struct.pack("<HH", 0, n), con, loc, desc))
+            c, con, loc, seq, desc, _ = r("IBBIQB")
+            opts.append(Option("activate", c, struct.pack("<HH", 0, n), con, loc, desc, seq))
         for n in range(r("I")):
-            c, con, loc, _, _ = r("IBBBB")
-            opts.append(Option("attack", c, struct.pack("<HH", 1, n), con, loc))
+            c, con, loc, seq, _ = r("IBBBB")
+            opts.append(Option("attack", c, struct.pack("<HH", 1, n), con, loc, seq=seq))
         m2, ep = r("BB")
         return "battle", p, opts, dict(end=struct.pack("<HH", 3, 0) if ep else None, main2=struct.pack("<HH", 2, 0) if m2 else None)
 
@@ -507,11 +507,11 @@ class Run:
         opts = []
         for t, verb in enumerate(("summon", "special", "reposition", "setmonster", "set")):
             for n in range(r("I")):
-                c, con, loc, _ = r("IBBB" if t == 2 else "IBBI")
-                opts.append(Option(verb, c, struct.pack("<HH", t, n), con, loc))
+                c, con, loc, seq = r("IBBB" if t == 2 else "IBBI")
+                opts.append(Option(verb, c, struct.pack("<HH", t, n), con, loc, seq=seq))
         for n in range(r("I")):
-            c, con, loc, _, desc, _ = r("IBBIQB")
-            opts.append(Option("activate", c, struct.pack("<HH", 5, n), con, loc, desc))
+            c, con, loc, seq, desc, _ = r("IBBIQB")
+            opts.append(Option("activate", c, struct.pack("<HH", 5, n), con, loc, desc, seq))
         bp, ep, _ = r("BBB")
         return "idle", p, opts, dict(end=struct.pack("<HH", 7, 0) if ep else None, battle=struct.pack("<HH", 6, 0) if bp else None)
 
@@ -532,10 +532,8 @@ class Run:
         out = []
         for _ in range(n):
             c = r("I")
-            con, loc, _, _ = self.loc(r)
-            if param:
-                r("I")
-            out.append(Option("pick", c, b"", con, loc))
+            con, loc, seq, _ = self.loc(r)
+            out.append(Option("pick", c, b"", con, loc, seq=seq, param=r("I") if param else 0))
         return out
 
     def m15(self, r):  # MSG_SELECT_CARD
@@ -547,9 +545,9 @@ class Run:
         opts = []
         for i in range(n):
             c = r("I")
-            con, loc, _, _ = self.loc(r)
+            con, loc, seq, _ = self.loc(r)
             desc, _ = r("QB")
-            opts.append(Option("activate", c, struct.pack("<i", i), con, loc, desc))
+            opts.append(Option("activate", c, struct.pack("<i", i), con, loc, desc, seq))
         return "chain", p, opts, dict(forced=bool(forced))
 
     def m18(self, r):  # MSG_SELECT_PLACE
@@ -576,8 +574,8 @@ class Run:
         p, _, low, high, n = r("BBIII")
         opts = []
         for _ in range(n):
-            c, con, loc, _, _ = r("IBBIB")
-            opts.append(Option("pick", c, b"", con, loc))
+            c, con, loc, seq, param = r("IBBIB")
+            opts.append(Option("pick", c, b"", con, loc, seq=seq, param=param))
         return "card", p, opts, dict(low=low, high=high)
 
     def m21(self, r):  # MSG_SORT_CHAIN
