@@ -135,9 +135,20 @@ def cmd_play(a):
             out = Path(a.replay)
             if out.is_dir():
                 out /= f"ygo-lab {line.path.parent.parent.name} {line.path.stem}.yrp"
-            out.write_bytes(build(run.decks, run.responses))
+            out.write_bytes(build(run.decks, run.responses, **run.options))
             print(f"replay: {out}")
     sys.exit(bool(failed))
+
+
+def cmd_scene(a):
+    from .line import Line, LineError
+    from .scene import write
+
+    try:
+        for path in write(Line(a.line), a.name, Path(a.edopro).expanduser(), (a.me, a.opponent)):
+            print(path)
+    except LineError as e:
+        sys.exit(f"STOPPED {e}")
 
 
 def cmd_interrupt(a):
@@ -240,6 +251,13 @@ def main():
     q.add_argument("-v", "--verbose", action="store_true", help="also show effects the line does not use")
     q.add_argument("-q", "--quiet", action="store_true", help="only the result")
     q.add_argument("--replay", help="write an EDOPro replay to this file, or one per line into this folder")
+
+    q = add("scene", cmd_scene, "replay and puzzle for EDOPro that start at the 'scene' step of a line, with its notes in the chat")
+    q.add_argument("line")
+    q.add_argument("--name", help="otherwise the title of the line")
+    q.add_argument("--edopro", default="~/Applications/ProjectIgnis", help="folder of EDOPro")
+    q.add_argument("--me", default="Player", help="name of the first player in the line")
+    q.add_argument("--opponent", default="Opponent")
 
     q = add("interrupt", cmd_interrupt, "a line against one hand trap, at every point where it can be used")
     q.add_argument("line")

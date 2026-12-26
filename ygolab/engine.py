@@ -67,7 +67,7 @@ def library():
     if major.value != VERSION[0]:
         raise RuntimeError(f"ocgcore API {major.value}.{minor.value} found, this wrapper was written for {VERSION[0]}.x")
     lib.OCG_DuelGetMessage.restype = C.c_void_p
-    lib.OCG_DuelQueryLocation.restype = C.c_void_p
+    lib.OCG_DuelQueryLocation.restype = lib.OCG_DuelQueryField.restype = C.c_void_p
     for f in ("OCG_DestroyDuel", "OCG_StartDuel", "OCG_DuelProcess"):
         getattr(lib, f).argtypes = [C.c_void_p]
     lib.OCG_DuelNewCard.argtypes = [C.c_void_p, C.POINTER(NewCard)]
@@ -75,14 +75,17 @@ def library():
     lib.OCG_DuelSetResponse.argtypes = [C.c_void_p, C.c_char_p, C.c_uint32]
     lib.OCG_LoadScript.argtypes = [C.c_void_p, C.c_char_p, C.c_uint32, C.c_char_p]
     lib.OCG_DuelQueryLocation.argtypes = [C.c_void_p, C.POINTER(C.c_uint32), C.POINTER(QueryInfo)]
+    lib.OCG_DuelQueryField.argtypes = [C.c_void_p, C.POINTER(C.c_uint32)]
     return lib
 
 
 class Duel:
-    def __init__(self, decks, seed=(1, 2, 3, 4), lp=8000, hand=5, draw=1, flags=FLAGS):
-        """decks: per player (main, extra) as passcodes, in the order the engine gets them (last = top)."""
+    def __init__(self, decks, seed=(1, 2, 3, 4), lp=8000, hand=5, draw=1, flags=FLAGS, script=None):
+        """decks: per player (main, extra) as passcodes, in the order the engine gets them (last = top).
+
+        script: Lua text that builds the board instead, like a puzzle in EDOPro."""
         self.lib = library()
-        self.errors = []
+        self.errors, self.printed = [], []
         self._keep = {}
         opt = Options()
         opt.seed[:] = seed
@@ -102,6 +105,9 @@ class Duel:
             for loc, codes in ((DECK, main), (EXTRA, extra)):
                 for code in codes:
                     self.lib.OCG_DuelNewCard(self.ptr, C.byref(NewCard(team, 0, code, team, loc, 0, FACEDOWN_DEFENSE)))
+        if script:
+            data = script.encode()
+            self.lib.OCG_LoadScript(self.ptr, data, len(data), b"scene.lua")
         self.lib.OCG_StartDuel(self.ptr)
 
     def close(self):
@@ -145,6 +151,8 @@ class Duel:
     def _log(self, _, text, kind):
         if kind == 0:
             self.errors.append(text.decode(errors="replace"))
+        elif kind == 1:
+            self.printed.append(text.decode(errors="replace"))
 
     def process(self):
         return self.lib.OCG_DuelProcess(self.ptr)
@@ -161,6 +169,18 @@ class Duel:
 
     def respond(self, data):
         self.lib.OCG_DuelSetResponse(self.ptr, data, len(data))
+
+    def lp(self):
+        n = C.c_uint32()
+        buf = C.string_at(self.lib.OCG_DuelQueryField(self.ptr, C.byref(n)), n.value)
+        out, pos = [], 4
+        for _ in (0, 1):
+            out.append(struct.unpack_from("<I", buf, pos)[0])
+            pos += 4
+            for _ in range(7 + 8):  # used zones have a position and the number of materials
+                pos += 6 if buf[pos] else 1
+            pos += 6 * 4
+        return out
 
     def query(self, player, loc):
         """[(code, position, [material codes])] or None for an empty zone."""

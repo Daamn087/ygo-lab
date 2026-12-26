@@ -17,7 +17,7 @@ LOC_NAMES = {v: k for k, v in LOCS.items()}
 IDLE_VERBS = ("summon", "special", "reposition", "setmonster", "set", "activate")
 CHECKS = ("expect", "cannot")
 VERBS = IDLE_VERBS + CHECKS + ("pick", "yes", "no", "option", "zone", "position", "announce", "attack", "battle",
-                               "main2", "end", "pass", "note")
+                               "main2", "end", "pass", "note", "scene")
 FILLER = "Blue-Eyes White Dragon"
 
 
@@ -116,6 +116,12 @@ class Run:
         self.summons = [0, 0]
         self.chain = 0
         self.queue = None  # cards still to choose in a one-by-one selection
+        self.activations = []  # card codes, in order
+        self.notes = []  # (activations before it, chain still open, text)
+        self.scene = None  # (step, turn, LP, zones) where a scene starts
+        self.options = {}
+        if seed := line.meta.get("shuffle"):  # really shuffle, for games where a draw after a search matters
+            self.options = dict(seed=(int(seed), 2, 3, 4), flags=E.FLAGS & ~E.PSEUDO_SHUFFLE)
         self.done = False
         self.decks = self._decks()
         self.names = {ignis.name(c).lower() for main, extra in self.decks for c in main + extra}
@@ -166,13 +172,16 @@ class Run:
     # running
 
     def play(self):
-        with E.Duel(self.decks) as self.duel:
+        with self.open() as self.duel:
             try:
                 self._play()
             except LineError:
                 self.last_state = self.state(0)
                 raise
         return self
+
+    def open(self):
+        return E.Duel(self.decks, **self.options)
 
     def _play(self):
         while not self.done:
@@ -190,7 +199,7 @@ class Run:
                 kind, player, options, extra = prompt
                 self.answer(kind, player, options, **extra)
         self.final = [self.state(p) for p in (0, 1)]
-        self.board = replay.board(self.duel)
+        self.board, self.lp = replay.board(self.duel), self.duel.lp()
 
     def reply(self, data):
         self.responses.append(data)
@@ -233,10 +242,15 @@ class Run:
 
     def run_checks(self, kind, player, options):
         """Checks look at the board while nothing is resolving."""
-        while self.step and self.step.verb in CHECKS + ("note",):
+        while self.step and self.step.verb in CHECKS + ("scene",):
             s = self.step
-            if s.verb == "note":
-                self.say(f"-- {s.arg}")
+            if s.verb == "scene":
+                if kind != "idle":
+                    return  # wait for an open Main Phase
+                if player:
+                    self.fail("a scene starts in a Main Phase of the first player")
+                self.scene = self.i + 1, self.turn, self.duel.lp(), [
+                    {loc: self.duel.query(p, loc) for loc in LOCS.values() if loc != E.OVERLAY} for p in (0, 1)]
             elif s.verb == "cannot":
                 if kind == "chain" and self.turn_player == s.player:
                     return  # on the own turn only the open board shows everything that is legal
@@ -249,6 +263,13 @@ class Run:
             else:
                 where, _, wanted = s.arg.partition(":")
                 self.check(s, where.split(), [w.strip() for w in wanted.split(";") if w.strip()])
+            self.i += 1
+            self.take_notes()
+
+    def take_notes(self):
+        while self.step and self.step.verb == "note":
+            self.notes.append((len(self.activations), bool(self.chain), self.step.arg))
+            self.say(f"-- {self.step.arg}")
             self.i += 1
 
     def check(self, s, where, wanted):
@@ -328,6 +349,7 @@ class Run:
         return out
 
     def answer(self, kind, player, options, **k):
+        self.take_notes()
         if not self.chain and kind in ("idle", "battle", "chain"):
             self.run_checks(kind, player, options)
             if not self.step:
@@ -663,6 +685,7 @@ class Run:
         self.loc(r)
         con, _, _, desc, n = r("BBIQI")
         self.chain = n
+        self.activations.append(c)
         if con == 0:
             self.last = c
         self.say(f"{'opponent: ' if con else ''}CL{n} {ignis.name(c)}: {ignis.describe(desc)}")

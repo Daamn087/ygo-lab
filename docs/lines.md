@@ -32,7 +32,8 @@ Card names can be shortened as long as they fit only one card of both decks. All
 | `battle`, `attack X`, `main2`, `end` | phases |
 | `opp: …` | the same steps for the opponent |
 | `pass` | knowingly skip a chance to chain |
-| `note text` | comment in the log |
+| `note text` | comment in the log, and in the chat of a scene |
+| `scene` | a scene starts here, see below |
 | `expect field: A; B` | has to be exactly this. Also `set`, `backrow`, `hand`, `gy`, `banished`. `expect hand has: A` allows more |
 | `expect summons 4` | Summons this turn, for Nibiru |
 | `cannot activate X` | the test fails if this is legal |
@@ -40,6 +41,15 @@ Card names can be shortened as long as they fit only one card of both decks. All
 Chained effects are written in the order you activate them. Optional effects that no step asks for are skipped; `./lab play -v` shows them.
 
 `expect` and `cannot` look at the board when no chain is resolving. A `cannot` directly after a Fusion or Special Summon skips your own trigger effects, so put it before that Summon.
+
+If a draw after a search matters, add `shuffle: 1` to the head. The deck is then really shuffled; other numbers give other draws.
+
+## Scenes: jump to the spot, with notes
+`./lab scene my.line` writes two files for EDOPro. The replay starts at the `scene` step and shows every `note` in the chat. The puzzle with the same name (Solo mode, Puzzles, folder ygo-lab) starts on the same board, and you play both sides yourself. Its notes stop as soon as you leave the line. The replay needs the puzzle file, so keep both.
+
+- Put `scene` in an open Main Phase of the first player, best right before `end` one turn earlier. Only the board is taken over, not effects that are used or still applied that turn.
+- Put a `note` directly after the step it talks about. Short sentences: the chat shows 85 characters per line.
+- EDOPro writes `[Script Error]` in front of the notes. That is only its label for text from scripts.
 
 ## Limits
 - The engine follows the scripts of Project Ignis. New cards can still have wrong scripts; compare with the card text.
