@@ -1,0 +1,48 @@
+title: One Harpie Lady - Alluring Dance
+hand: Alluring; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+
+steps:
+summon Alluring
+activate Alluring
+pick Dramatic Rescue
+set Dramatic Rescue
+activate Dramatic Rescue
+pick Alluring
+pick Forbidden Spell
+activate Forbidden Spell
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Forbidden Spell
+activate Alluring
+pick War Chief
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Swordmaster
+pick Instant Kill
+activate Instant Kill
+pick Rakshasa
+special Gallant Granite
+pick Instant Kill; Alluring
+activate Gallant Granite
+pick Instant Kill
+option Deck
+pick Linear
+special Linear
+pick Sigma Plus; Beta
+activate Sigma Plus
+pick Beta
+option Special Summon
+activate Beta
+pick Sigma Minus
+activate Sigma Minus
+pick Plasma
+pick Beta
+activate Plasma
+pick Bonding
+special Squeeze
+pick Linear; Plasma
+set Bonding
+expect field: Swordmaster; Squeeze; Granite
+expect set: Dramatic Rescue; Rakshasa; Bonding

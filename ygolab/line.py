@@ -105,8 +105,10 @@ def matches(query, code, names):
 
 
 class Run:
-    def __init__(self, line, verbose=False):
-        self.line, self.verbose = line, verbose
+    def __init__(self, line, verbose=False, interrupt=None):
+        """interrupt: (card, n), the opponent uses this hand trap at the n-th chance."""
+        self.line, self.verbose, self.interrupt = line, verbose, interrupt
+        self.chances, self.hit = 0, None
         self.log, self.responses, self.warnings = [], [], []
         self.i = 0
         self.turn = 0
@@ -123,6 +125,8 @@ class Run:
         deck = self.line.deck
         out = [self._stack(deck.main, deck.extra, self.line.cards("hand"), self.line.cards("draw"))]
         opp = self.line.cards("opp_hand")
+        if self.interrupt:
+            opp = [self.interrupt[0]] + opp[:4]
         opp += [FILLER] * (5 - len(opp))
         extra = Counter(self.line.cards("opp_extra"))
         main = Counter(opp) + Counter(self.line.cards("opp_deck"))
@@ -162,23 +166,30 @@ class Run:
 
     def play(self):
         with E.Duel(self.decks) as self.duel:
-            while not self.done:
-                status = self.duel.process()
-                prompt = None
-                for msg, data in self.duel.messages():
-                    prompt = self.handle(msg, Reader(data)) or prompt
-                if self.duel.errors:
-                    raise LineError("script error: " + self.duel.errors[0])
-                if status == E.END:
-                    if self.i < len(self.line.steps):
-                        self.fail("the duel ended")
-                    break
-                if status == E.AWAITING:
-                    kind, player, options, extra = prompt
-                    self.answer(kind, player, options, **extra)
-            self.final = [self.state(p) for p in (0, 1)]
-            self.board = replay.board(self.duel)
+            try:
+                self._play()
+            except LineError:
+                self.last_state = self.state(0)
+                raise
         return self
+
+    def _play(self):
+        while not self.done:
+            status = self.duel.process()
+            prompt = None
+            for msg, data in self.duel.messages():
+                prompt = self.handle(msg, Reader(data)) or prompt
+            if self.duel.errors:
+                raise LineError("script error: " + self.duel.errors[0])
+            if status == E.END:
+                if self.i < len(self.line.steps):
+                    self.fail("the duel ended")
+                break
+            if status == E.AWAITING:
+                kind, player, options, extra = prompt
+                self.answer(kind, player, options, **extra)
+        self.final = [self.state(p) for p in (0, 1)]
+        self.board = replay.board(self.duel)
 
     def reply(self, data):
         self.responses.append(data)
@@ -340,6 +351,13 @@ class Run:
     on_battle = on_idle
 
     def on_chain(self, player, options, s, forced=False):
+        if player == 1 and self.interrupt and not self.hit:
+            trap = next((o for o in options if ignis.name(o.code) == self.interrupt[0]), None)
+            if trap:
+                self.chances += 1
+                if self.chances == self.interrupt[1]:
+                    self.hit = self.log[-1].strip()
+                    return self.reply(trap.reply)
         if s and s.player == player and s.verb == "activate":
             o = self.choose(options)
             if o:
@@ -378,7 +396,9 @@ class Run:
 
     def on_card(self, player, options, s, low=1, high=1):
         names = self.next_pick(player)
-        if names is None:
+        if names is None and player == 1 and self.hit:  # a hand trap targets what was just used
+            chosen = [next((n for n, o in enumerate(options) if o.code == self.last), 0)]
+        elif names is None:
             same = len({(o.code, o.con, o.loc) for o in options}) == 1
             if low == high and (low == len(options) or same):
                 chosen = list(range(low))
@@ -449,7 +469,7 @@ class Run:
 
     # engine messages
 
-    moving = 0
+    moving = last = 0
 
     def handle(self, msg, r):
         f = getattr(self, f"m{msg}", None)
@@ -617,6 +637,8 @@ class Run:
     def _summon(self, r, kind):
         c = r("I")
         con = self.loc(r)[0]
+        if con == 0:
+            self.last = c
         self.summons[con] += 1
         self.say(f"{'opponent: ' if con else ''}[{self.summons[con]}] {kind} {ignis.name(c)}")
 
@@ -634,6 +656,8 @@ class Run:
         self.loc(r)
         con, _, _, desc, n = r("BBIQI")
         self.chain = n
+        if con == 0:
+            self.last = c
         self.say(f"{'opponent: ' if con else ''}CL{n} {ignis.name(c)}: {ignis.describe(desc)}")
 
     def m74(self, r):  # MSG_CHAIN_END
@@ -653,6 +677,29 @@ class Run:
         text = f"{ignis.name(r('I'))} missed the timing"
         self.warnings.append(text)
         self.say("   ! " + text)
+
+
+def interruptions(line, card):
+    """The line against one hand trap at every point where it can be used: (point, stopped at, board)."""
+    from . import carddb
+
+    c = carddb.search_name(card)
+    if len(c) != 1:
+        raise LineError(f"{card!r} fits {len(c)} cards")
+    n = 0
+    while True:
+        n += 1
+        run = Run(line, interrupt=(c[0]["name"], n))
+        stopped = None
+        try:
+            run.play()
+            board = run.final[0]
+        except LineError:
+            board = run.last_state
+            stopped = run.step.raw if run.step else "the last check"
+        if not run.hit:
+            return
+        yield run.hit, stopped, board, run.summons[0]
 
 
 def show(st):

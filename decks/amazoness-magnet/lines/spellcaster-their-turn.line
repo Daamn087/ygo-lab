@@ -1,8 +1,33 @@
 title: Full board against two monsters and two backrow
 start: spellcaster.line
-opp_hand: Goblindbergh; Kagetokage; Mystical Space Typhoon; Forbidden Droplet
+opp_hand: Goblindbergh; Neo-Spacian Grand Mole; Mystical Space Typhoon; Forbidden Droplet
 
 steps:
 end
+opp: set Mystical Space
+opp: set Forbidden Droplet
 opp: summon Goblindbergh
 opp: activate Goblindbergh
+activate Dramatic Rescue @gy
+pick Instant Kill
+activate Instant Kill
+activate Squeeze
+pick Linear; Plasma
+pick Grand Mole; Droplet
+activate Bonding
+option Fusion
+pick Flux
+pick Linear; Beta
+activate Flux
+pick Plasma
+note All five monster zones are full now, so Rescue and Rakshasa are off until one is free
+cannot activate Dramatic Rescue @set
+cannot activate Rakshasa
+activate Flux
+pick Instant Kill; Mystical Space
+activate I:P
+pick W:P
+pick Squeeze
+activate Dramatic Rescue @set
+pick Goblindbergh
+pick Alluring

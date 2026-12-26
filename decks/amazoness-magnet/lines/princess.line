@@ -1,0 +1,27 @@
+title: One Princess
+hand: Princess; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+
+steps:
+summon Princess
+activate Princess
+pick Dramatic Rescue
+set Dramatic Rescue
+activate Dramatic Rescue
+pick Princess
+pick Forbidden Spell
+activate Forbidden Spell
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Forbidden Spell
+pick Swordmaster
+pick Princess; War Chief
+activate Swordmaster
+pick Instant Kill
+activate Instant Kill
+pick Rakshasa
+special I:P
+pick Forbidden Spell; Instant Kill
+expect field: Swordmaster; I:P
+expect set: Dramatic Rescue; Rakshasa

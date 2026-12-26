@@ -1,0 +1,27 @@
+title: One Fighter
+hand: Instant Kill; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+
+steps:
+summon Instant Kill
+activate Instant Kill
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick Instant Kill
+pick Forbidden Spell
+activate Forbidden Spell
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Forbidden Spell
+pick Swordmaster
+pick Instant Kill; War Chief
+activate Swordmaster
+pick Princess
+activate Princess
+pick Rakshasa
+special I:P
+pick Forbidden Spell; Princess
+set Rakshasa
+expect field: Swordmaster; I:P
+expect set: Dramatic Rescue; Rakshasa
