@@ -1,0 +1,8 @@
+title: Full board against two monsters and two backrow
+start: spellcaster.line
+opp_hand: Goblindbergh; Kagetokage; Mystical Space Typhoon; Forbidden Droplet
+
+steps:
+end
+opp: summon Goblindbergh
+opp: activate Goblindbergh
