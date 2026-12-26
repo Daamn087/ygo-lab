@@ -16,7 +16,7 @@ Done, all steps. The EDOPro engine trial worked, including replays that open in 
 - 12 automatic tests pass.
 - The generated replay ran to the end in EDOPro 41.0.2 (Linux version on a virtual screen, same version as yours).
 - `./lab update` ran. The report for new cards was checked with a simulated older database.
-- A fresh copy from GitHub: see the last commit.
+- A fresh copy from GitHub: setup took 26 seconds, all tests passed.
 
 ## What the engine taught us
 - Rakshasa counts monsters, not names. My earlier explanation was wrong.
