@@ -217,7 +217,7 @@ class Game:
                 if dst in b["zones"]:
                     problem(f"{dst} already has {b['zones'][dst][0]}")
                 b["zones"][dst] = (name, down, known or not down)
-        elif not (t in PHASES or re.match(r"Declared|Pointed|Attacked|Chose|Admitted", t)):
+        elif not (t in PHASES or re.match(r"Declared|Pointed|Attacked|Chose|Admitted|Changed", t)):
             problem("this log line is not understood")
 
     def show(self, viewer=None):
