@@ -9,6 +9,7 @@ from ygolab import score
 from ygolab.deck import Deck, code
 from ygolab.line import LineError
 from ygolab.paths import CARDS, DECKS
+from ygolab.value import can_win, points, roles, side
 
 MAGNET = DECKS / "amazoness-magnet" / "deck.txt"
 LINE = f"""
@@ -75,7 +76,7 @@ class Score(unittest.TestCase):
         scene = at, turn, [1, 8000], zones
         lua = score.script("score", scene, [], [])[0]
         search = score.Search(line, scene, lua, "pass", random.Random(1))
-        self.assertLess(search.run(80), -score.LETHAL / 2)
+        self.assertLess(score.scores([search.run(80)])[0], -50)
 
     def test_missing_parts_are_named(self):
         for text, word in ((LINE.replace("SPOT", ""), "spot"), (LINE.replace("SPOT", "spot").replace("scene\n", ""), "scene"),
@@ -83,3 +84,33 @@ class Score(unittest.TestCase):
             path = self.line(text)
             with self.assertRaisesRegex(LineError, word):
                 score.deal(*score.prepared(path), random.Random(0))
+
+
+@unittest.skipUnless(CARDS.exists(), "run ./lab setup first")
+class Value(unittest.TestCase):
+    def test_what_cards_can_do(self):
+        for name, role in (("Ash Blossom & Joyous Spring", ("hand", "negate")), ("Infinite Impermanence", ("hand", "negate")),
+                           ("Infinite Impermanence", ("set", "negate")), ("Baronne de Fleur", ("field", "negate")),
+                           ("S:P Little Knight", ("field", "stop")), ("Mirror Force", ("set", "stop")),
+                           ("Barrier Statue of the Stormwinds", ("field", "lock"))):
+            self.assertIn(role, roles(code(name)), name)
+        for name in ("Dark Hole", "Blue-Eyes White Dragon", "Reinforcement of the Army"):
+            self.assertFalse(roles(code(name)), name)
+
+    def test_a_negate_needs_the_right_place(self):
+        baronne, warning = code("Baronne de Fleur"), code("Solemn Warning")
+        self.assertEqual(side(8000, [(baronne, False)], [(warning, True)], [], [])["negate"], 2)
+        self.assertEqual(side(8000, [(baronne, True)], [], [warning, baronne], [baronne])["negate"], 0)
+
+    def test_attack_for_the_win(self):
+        self.assertTrue(can_win([3000, 2500, 2500], [], 8000))
+        self.assertFalse(can_win([3000, 2500, 2400], [], 8000))
+        self.assertFalse(can_win([3000], [(3000, False)], 1))  # cannot get over the wall
+        self.assertTrue(can_win([2500, 2000], [(1500, True)], 3000))  # 500 over the monster, 2500 direct
+        self.assertFalse(can_win([2500, 2000], [(1500, False)], 3000))  # no damage through a Defense Position monster
+
+    def test_winning_beats_every_board(self):
+        huge = {"hand": 10, "negate": 5, "monster": 5, "lp": 8}
+        self.assertLess(points((None, huge)), points((0, {})))
+        self.assertGreater(points((None, {k: -v for k, v in huge.items()})), points((1, {})))
+        self.assertEqual(points((None, {})), 0)

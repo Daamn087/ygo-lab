@@ -1,7 +1,7 @@
 """How good is each choice at one spot of a line, on average over the cards the opponent could hold?
 
 The unknown cards of the opponent are replaced by random ones from an assumed decklist. For every such hand and every
-legal choice, a tree search plays the rest of the turn for both sides. The result counts cards, not wins: see worth().
+legal choice, a tree search plays the rest of the turn for both sides. The board at the end is judged by value.py.
 The search sees both hands, so both sides play a little too well. Every choice gets the same hands and the same luck.
 """
 import math
@@ -20,12 +20,10 @@ from .deck import Deck, code
 from .line import Line, LineError, Option, Reader, Run
 from .live import PROMPTS, Seat, sums
 from .scene import SceneRun, script
+from .value import GUESSED, WEIGHTS, compare, points
 
-LETHAL = 10
 MANY = 40  # different selections of cards that are considered at once
 LONG = 250  # decisions, then a playout is stopped
-TOKEN = 0x4000
-BIG = ignis.TYPE_EXTRA | 0x80  # Extra Deck and Ritual Monsters
 PASS = struct.pack("<i", -1)
 
 
@@ -40,23 +38,6 @@ class Node:
         self.player, self.moves = player, moves  # [(label, reply)]
         self.visits, self.total = [0] * len(moves), [0.0] * len(moves)
         self.children = {}
-
-
-def worth(duel):
-    """Cards of the first player minus cards of the second, 1 each. Big monsters 1.5, Tokens 0.3, 2000 LP are one card."""
-    out = []
-    for p, lp in enumerate(duel.lp()):
-        total = lp / 2000
-        for loc in (E.MZONE, E.SZONE, E.HAND):
-            for card in filter(None, duel.query(p, loc)):
-                kind = ignis.cards()[card[0]]["type"]
-                total += 1 if loc != E.MZONE else 0.3 if kind & TOKEN else 1.5 if kind & BIG else 1
-        out.append(total)
-    return out[0] - out[1]
-
-
-def squash(value):
-    return 1 / (1 + math.exp(-value / 3))
 
 
 def selections(options, sizes, fits, rng):
@@ -134,8 +115,8 @@ class Playout(SceneRun):
         self.end_turn = self.decisions = 0
         self.winner = None
 
-    def value(self):
-        """The rest of this turn, seen from the first player."""
+    def outcome(self):
+        """Plays the rest of this turn: (winner or None, factors of the board)."""
         with self.open() as self.duel:
             while not self.done:
                 status, prompt = self.duel.process(), None
@@ -155,8 +136,9 @@ class Playout(SceneRun):
                 if status == E.AWAITING and not self.done:
                     self.decide(*prompt)
             if self.winner is not None:
-                return {0: LETHAL, 1: -LETHAL}.get(self.winner, 0)
-            return worth(self.duel)
+                return self.winner, {}
+            over = self.end_turn and self.turn > self.end_turn
+            return None, compare(self.duel, self.turn_player if over else 1 - self.turn_player)
 
     def decide(self, msg, data):
         if self.i <= self.spot:
@@ -230,30 +212,30 @@ class Search:
         self.path, self.node, self.inside, self.played = None, self.root, True, []
         self.curious, self.heat = curious, heat
         try:
-            value = Playout(self.line, self.scene, self.lua, self.choose, self.rng).value()
+            outcome = Playout(self.line, self.scene, self.lua, self.choose, self.rng).outcome()
         except Rejected:  # a selection that the engine does not take
             for node, i in self.path[-1:]:
                 node.visits[i] += 5
                 node.total[i] += 0
             return None
-        mine = squash(value)
+        mine = (points(outcome) + 100) / 200
         for node, i in self.path:
             node.visits[i] += 1
             node.total[i] += 1 - mine if node.player else mine
         for player, label in set(self.played):
             n, total = self.habits.get((player, label), (0, 0))
             self.habits[player, label] = n + 1, total + (1 - mine if player else mine)
-        return value
+        return outcome
 
     def run(self, playouts):
         """Looks around first. Only the last quarter counts, when both sides play what worked best."""
         last = max(playouts // 4, 1)
         for _ in range(playouts - last):
             self.once(0.4, 0.15)
-        values = [v for _ in range(last) if (v := self.once(0.03, 0.05)) is not None]
-        if not values:
+        found = [o for _ in range(last) if (o := self.once(0.03, 0.05)) is not None]
+        if not found:
             raise LineError(f"no playout of {self.first!r} came to an end")
-        return mean(values)
+        return found
 
 
 # hands
@@ -319,14 +301,14 @@ def choices(path):
         raise StopIteration
 
     try:
-        Playout(line, scene, script("score", scene, [], [])[0], choose, random.Random(0)).value()
+        Playout(line, scene, script("score", scene, [], [])[0], choose, random.Random(0)).outcome()
     except StopIteration:
         return found
     raise LineError("the turn ends before you can choose anything")
 
 
 def measure(job):
-    """(hand number or None for the real hand, choice) -> value"""
+    """(hand number or None for the real hand, choice) -> outcomes of the best play"""
     path, hand, choice, playouts = job
     line, scene = prepared(path)
     rng = random.Random(f"hand {hand}")
@@ -335,7 +317,7 @@ def measure(job):
 
 
 def table(path, hands=30, playouts=100, real=False):
-    """{choice: [value per hand]}, with the hand from the game first if it is wanted."""
+    """{choice: [outcomes per hand]}, with the hand from the game first if it is wanted."""
     options = choices(path)
     if len(options) < 2:
         raise LineError("there is only one legal choice")
@@ -346,21 +328,46 @@ def table(path, hands=30, playouts=100, real=False):
     return {o: values[n :: len(options)] for n, o in enumerate(options)}
 
 
+GROUPS = {"LP": ("lp", "low_lp"), "monsters": ("monster", "token"), "hand": ("hand", "handtrap"), "backrow": ("set", "faceup"),
+          "disruption": ("negate", "stop"), "locks": ("lock",), "GY": ("grave",), "attack": ("threat",)}
+
+
+def scores(outcomes, weights=WEIGHTS):
+    """One score per hand."""
+    return [mean(points(o, weights) for o in hand) for hand in outcomes]
+
+
+def ranking(found, weights=WEIGHTS):
+    return sorted(found, key=lambda o: -mean(scores(found[o], weights)))
+
+
 def report(path, hands=30, playouts=100, real=False):
-    values = table(path, hands, playouts, real)
+    found = table(path, hands, playouts, real)
     name = lambda o: o.removeprefix("activate ").partition(" @")[0]
-    known = {o: v[0] for o, v in values.items()} if real else {}
-    values = {o: v[real:] for o, v in values.items()}
-    order = sorted(values, key=lambda o: -mean(values[o]))
-    best = values[order[0]]
-    out = [f"{hands} possible hands of the opponent. Score = your cards minus theirs after this turn",
-           "", f"{'score':>6} {'best in':>8}  choice"]
-    top = [max(v) for v in zip(*values.values())]
+    known = {o: scores(v[:1])[0] for o, v in found.items()} if real else {}
+    found = {o: v[real:] for o, v in found.items()}
+    order = ranking(found)
+    value = {o: scores(v) for o, v in found.items()}
+    out = [f"{hands} possible hands of the opponent. +100 = you won this turn, 0 = even, -100 = you lost", "",
+           f"{'score':>6} {'you win':>8} {'you lose':>9}  choice"]
+    ends = {o: [x for hand in v for x in hand] for o, v in found.items()}
     for o in order:
-        wins = mean(v >= t - 0.25 for v, t in zip(values[o], top))
-        out.append(f"{mean(values[o]):+6.1f} {wins:8.0%}  {name(o)}" + (f"   (his real hand: {known[o]:+.1f})" if real else ""))
-    gap = [a - b for a, b in zip(best, values[order[1]])]
+        share = lambda p: mean(winner == p for winner, _ in ends[o])
+        out.append(f"{mean(value[o]):+6.0f} {share(0):8.0%} {share(1):9.0%}  {name(o)}"
+                   + (f"   (his real hand: {known[o]:+.0f})" if real else ""))
+    out += ["", "Where it comes from, in cards ahead (without the duels that ended):",
+            " ".join(f"{g:>10}" for g in GROUPS) + "  choice"]
+    for o in order:
+        boards = [f for winner, f in ends[o] if winner is None]
+        if boards:
+            out.append(" ".join(f"{mean(sum(WEIGHTS[k] * f[k] for k in keys) for f in boards):+10.1f}" for keys in GROUPS.values()) + f"  {name(o)}")
+    first, second = order[:2]
+    gap = [a - b for a, b in zip(value[first], value[second])]
     error = 2 * stdev(gap) / math.sqrt(len(gap)) if len(gap) > 1 else math.inf
-    word = "too close to call" if mean(gap) < error or mean(gap) < 0.3 else "a small edge" if mean(gap) < 1 else "clearly better"
-    out += ["", f"{name(order[0])} against {name(order[1])}: {word}, {mean(gap):+.1f} cards (+-{error:.1f})"]
+    word = "too close to call" if mean(gap) < max(error, 10) else "a small edge" if mean(gap) < 20 else "clearly better"
+    out += ["", f"{name(first)} against {name(second)}: {word}, {mean(gap):+.0f} points (+-{error:.0f})"]
+    flips = [f"{k} {'halved' if x < 1 else 'doubled'}: {name(best)}" for k in GUESSED for x in (0.5, 2)
+             if (best := ranking(found, WEIGHTS | {k: WEIGHTS[k] * x})[0]) != first]
+    out.append("The best choice changes with the guessed weights: " + "; ".join(flips) if flips
+               else "The best choice stays the same when any guessed weight is halved or doubled.")
     return "\n".join(out)
