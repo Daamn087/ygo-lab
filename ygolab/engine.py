@@ -3,6 +3,7 @@ import ctypes as C
 import struct
 import platform
 import sys
+from functools import cache
 
 from . import ignis
 from .paths import DELTA, SCRIPTS
@@ -79,6 +80,15 @@ def library():
     return lib
 
 
+@cache
+def source(name):
+    """Text of a card script, or None."""
+    for folder in ("", "official", "pre-release", "unofficial", "goat", "pre-errata"):
+        f = SCRIPTS / folder / name
+        if f.exists():
+            return f.read_bytes()
+
+
 class Duel:
     def __init__(self, decks, seed=(1, 2, 3, 4), lp=8000, hand=5, draw=1, flags=FLAGS, script=None):
         """decks: per player (main, extra) as passcodes, in the order the engine gets them (last = top).
@@ -138,12 +148,8 @@ class Duel:
             d.link_marker, d.defense = c["defense"], 0
 
     def _load(self, ptr, name):
-        for folder in ("", "official", "pre-release", "unofficial", "goat", "pre-errata"):
-            f = SCRIPTS / folder / name
-            if f.exists():
-                data = f.read_bytes()
-                return self.lib.OCG_LoadScript(ptr, data, len(data), name.encode())
-        return 0
+        data = source(name)
+        return self.lib.OCG_LoadScript(ptr, data, len(data), name.encode()) if data else 0
 
     def _read_script(self, _, ptr, name):
         return self._load(ptr, name.decode())

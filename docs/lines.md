@@ -34,6 +34,7 @@ Card names can be shortened as long as they fit only one card of both decks. All
 | `pass` | knowingly skip a chance to chain |
 | `note text` | comment in the log, and in the chat of a scene |
 | `scene` | a scene starts here, see below |
+| `spot` | the choice that `./lab score` compares, see `docs/score.md` |
 | `expect field: A; B` | has to be exactly this. Also `set`, `backrow`, `hand`, `gy`, `banished`. `expect hand has: A` allows more |
 | `expect summons 4` | Summons this turn, for Nibiru |
 | `cannot activate X` | the test fails if this is legal |

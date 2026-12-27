@@ -37,5 +37,6 @@ Replays stay in `data/replays/`. They have other people's names and chat in them
 4. `draft` the line and correct it until it reproduces the game. `# ?` marks steps that need a look. A stop shows what would be legal.
 5. Test the alternative as a copy of that line, against the opponent's **best** answer, not only the one from the game. A line that only stops the kill is not yet a good line.
 6. Mark the decision with `scene` and `note`, and use `./lab scene` for the real game and the better line, so nobody has to watch the whole combo again.
+7. For "should I have used Ash here?", let `./lab score` compare every choice. See `docs/score.md`.
 
 The engine knows some cards under older names. `draft` already writes the engine's names.

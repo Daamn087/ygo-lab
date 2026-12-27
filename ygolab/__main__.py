@@ -151,6 +151,16 @@ def cmd_scene(a):
         sys.exit(f"STOPPED {e}")
 
 
+def cmd_score(a):
+    from .line import LineError
+    from .score import report
+
+    try:
+        print(report(a.line, a.hands, a.playouts, a.real))
+    except LineError as e:
+        sys.exit(f"STOPPED {e}")
+
+
 def cmd_interrupt(a):
     from .line import Line, interruptions
 
@@ -258,6 +268,12 @@ def main():
     q.add_argument("--edopro", default="~/Applications/ProjectIgnis", help="folder of EDOPro")
     q.add_argument("--me", default="Player", help="name of the first player in the line")
     q.add_argument("--opponent", default="Opponent")
+
+    q = add("score", cmd_score, "compare your choices at the 'spot' step of a line, over the hands the opponent could have")
+    q.add_argument("line")
+    q.add_argument("--hands", type=int, default=30, help="random hands from the assumed decklist")
+    q.add_argument("--playouts", type=int, default=100, help="per hand and choice, more is slower and more careful")
+    q.add_argument("--real", action="store_true", help="also his hand from the game, as hindsight")
 
     q = add("interrupt", cmd_interrupt, "a line against one hand trap, at every point where it can be used")
     q.add_argument("line")

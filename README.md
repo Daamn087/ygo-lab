@@ -47,6 +47,7 @@ Your decks belong to you, and other people's decks to them. The details are in `
 | Watch it in EDOPro | `./lab play … --replay my-line.yrp`, then put the file in EDOPro's `replay` folder |
 | Play against my AI | Host a LAN room in EDOPro, then `./lab duel join decks/amazoness-magnet/deck.txt`. See `docs/duel.md` |
 | Show me only the important spot, with notes | `./lab scene my.line`. See `docs/lines.md` |
+| Which answer was better here? | `./lab score my.line`. See `docs/score.md` |
 | What does a set mean for us? | `./lab set "Immortal Phoenix"` |
 | New cards, texts, banlist | `./lab update` |
 
@@ -61,6 +62,7 @@ Your decks belong to you, and other people's decks to them. The details are in `
 - `sets/`: announced sets. Reports from `./lab update` land in `sets/changes/` and stay on your machine
 - `docs/replays.md`: how to review a DuelingBook replay
 - `docs/lines.md`: how to write a combo line
+- `docs/score.md`: how to compare your choices at one spot
 - `docs/duel.md`: how the AI plays a live duel in EDOPro
 - `AGENTS.md`: how agents work here
 - `ygolab/`: the code, `tests/`: `python3 -m unittest`
