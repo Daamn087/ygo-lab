@@ -11,6 +11,7 @@ import textwrap
 from . import engine as E
 from . import ignis, replay
 from .line import LineError, Run
+from .value import DRAFT
 
 ATTACK_FIRST_TURN = 0x2
 SUMMONED = {0x40: "FUSION", 0x80: "RITUAL", 0x2000: "SYNCHRO", 0x800000: "XYZ", ignis.TYPE_LINK: "LINK"}
@@ -97,11 +98,14 @@ def write(line, name, edopro, names):
         raise LineError("the line needs a 'scene' step where the scene starts")
     name = re.sub(r"[^\w ,.()-]", "", name or line.meta["title"]).strip()
     first = SceneRun(line, full.scene, script(name, full.scene, [], [])[0]).play()  # when do the notes come?
-    lua, flags = script(name, full.scene, first.notes, first.activations)
+    notes = first.notes
+    if any(re.search(r"\bscores?\b", text, re.I) for *_, text in notes):
+        notes = [(0, False, DRAFT)] + notes
+    lua, flags = script(name, full.scene, notes, first.activations)
     run = SceneRun(line, full.scene, lua).play()
     if visible(run) != visible(full):
         raise LineError("the scene does not end on the board of the line. Start it at the end of a turn")
-    said = sum((textwrap.wrap(text, WIDTH) for *_, text in first.notes), [])
+    said = sum((textwrap.wrap(text, WIDTH) for *_, text in notes), [])
     if run.duel.printed != said:
         raise LineError(f"not every note appears: {run.duel.printed}")
     path = f"puzzles/ygo-lab/{name}.lua"

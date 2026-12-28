@@ -50,7 +50,7 @@ From a review of four games with Philipp, Dec 26 2026. Card texts unless it says
 
 ## Open
 - 2 Magnet Bonding or 2 Linear: Bonding keeps Flux when it is the starter, Linear needs no search. Track hands where the first Amazoness starter was stopped.
-- Non-engine for the meta, and the whole Side Deck.
+- Non-engine for the meta, and the whole Side Deck. Ghost Belle & Haunted Mansion probably belongs in it for the mirror: she negates Rakshasa from the GY and the GY effect of Rescue (`mirror-belle-*`; Philipp, Dec 28 2026).
 
 ## Rejected
 | Idea | Why |
@@ -60,8 +60,13 @@ From a review of four games with Philipp, Dec 26 2026. Card texts unless it says
 | Second Arsenal Falcon line | the first Falcon already does the same, no reason to repeat it |
 | Jinzo trap lock | traps are no threat when going first |
 | Making W:P on the own turn | the negate is gone by the time it matters |
+| Gouki The Powerload Ogre in the mirror | needs four bodies, so Rakshasa wipes them first; with that many S:P, Unicorn, Accesscode is better; one attacker puts no pressure on the opponent (Philipp, Dec 28 2026) |
 
 ## Ideas not tried yet
+- Rank 5 in the mirror, Faisan + War Chief (Dec 28 2026, played on the engine, not in the real list). One Spellcaster is enough: add Fighter, he Sets Rescue, Rescue on Swordmaster Summons War Chief, Spellcaster + Fighter make Faisan. Wind-Up Arsenal Zenmaioh targets both Set cards (`mirror-zenmaioh-*`), Vallon answers Rakshasa and takes a Set card with him (`mirror-vallon-*`), K9-ØØ "Hound" survives only the destruction (`mirror-hound-vs-rakshasa`). None of them is as safe as Crooked Cook on the way to Zeus.
+- Number 59: Crooked Cook into Divine Arsenal AA-ZEUS - Sky Thunder for the mirror going second (Philipp's Zeus idea, Dec 28 2026, `mirror-crooked-cook-*` and `mirror-zeus-*`, played on the engine, not in the real list): one Fighter makes Cook, who ignores Rescue, Rakshasa and Swordmaster as the only card on the field. Keep Spells/Traps in the hand until after the battle. He needs a target with less than 2300 ATK. Traptrix Pinguicula (`mirror-pinguicula-zeus`) has 2500 ATK but loses to Rakshasa.
+- Breaking the mirror board going second (Dec 28 2026, `mirror-*` lines, played on the engine, not in the real list): Tornado Dragon from one Fighter forces a Set card, own Rescue on Swordmaster in response to Rakshasa stops the destruction. The opponent only responds at the end of these lines, not in the middle.
+- Recycling Amazoness Dramatic Rescue for the grind and the mirror (Dec 28 2026, played on the engine with `deck-recycle-test.txt`, not in the real list): Eyelluring Mirror Wall Sets it again in every Standby Phase (`mirror-wall-recycle`), Shamanite Shamanknight attaches a banished one, which goes to the GY when he leaves the field (`shamanknight-recycle`, `shamanknight-their-turn`).
 - Topologic Bomber Dragon: every Special Summon on their turn (Rescue, Fighter, Rakshasa) wipes the field, own monsters in Main Monster Zones too.
 - Speedroid Terrortop into Invoker as an extra way to Fighter, good with Number 75.
 - Elegant Tri-Mirror in the GY fuses with hand traps: Droll or Veiler + Alluring Dance = Possessed Destiny - Wynn; Ghost Ogre + an Xyz = Axon Kicker Oracle; Nibiru + War Chief = Flux Ochsenfeld.

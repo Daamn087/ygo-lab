@@ -1,0 +1,57 @@
+title: Zenmaioh targets both Set cards, the opponent answers with Rakshasa
+deck: ../deck-recycle-test.txt
+hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+opp_hand: Amazoness Spellcaster - Forbidden Spell Dance
+opp_deck: Amazoness Spellcaster - Forbidden Spell Dance; Amazoness Fighter - Instant Kill Dance; Harpie Lady - Alluring Dance; Amazoness Princess; Amazoness War Chief; Elegant Tri-Mirror; Amazoness Dramatic Rescue; Harpie & Amazoness Rakshasa Formation; Amazoness Call
+opp_extra: Faisan, Hunting Scout of the Deep Forest; Divine Arsenal AA-ZEUS - Sky Thunder; Wind-Up Arsenal Zenmaioh; Artifact Durendal; K9-ØØ "Hound"; Vallon, the Super Psy Skyblaster; Tiras, Keeper of Genesis; S:P Little Knight
+
+steps:
+summon Forbidden Spell
+activate Forbidden Spell
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+activate Alluring
+pick Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Alluring
+activate Swordmaster
+pick Princess
+pick Dramatic Rescue
+activate Princess
+pick Rakshasa
+special Emeral
+pick Instant Kill; Alluring
+set Dramatic Rescue
+set Rakshasa
+end
+opp: summon Forbidden Spell
+opp: activate Forbidden Spell
+opp: pick Instant Kill
+opp: activate Instant Kill
+opp: activate Instant Kill
+opp: pick Dramatic Rescue
+opp: activate Dramatic Rescue @set
+opp: pick Swordmaster
+opp: pick War Chief
+opp: activate Forbidden Spell
+opp: pick Faisan
+opp: pick Forbidden Spell; Instant Kill
+opp: special Zenmaioh
+opp: pick Faisan; War Chief
+opp: activate Zenmaioh
+opp: pick War Chief
+opp: pick Rakshasa; Dramatic Rescue
+activate Rakshasa
+pick Forbidden Spell
+yes
+option 2+

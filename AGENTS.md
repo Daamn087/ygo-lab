@@ -32,6 +32,13 @@ Name the label whenever a ruling matters for the answer.
 
 The engine does not know about TCG and OCG differences. Look at `rulings/` for the known ones. At an event the head judge decides.
 
+## A score is a draft
+The numbers from `./lab score` are work in progress. Whenever you give one to a player, in the chat, a deck README or a note in EDOPro:
+- Call it a draft score, and say that every collaborator can improve it (`docs/score.md`).
+- Give the reason from the cards next to the number. Never argue with the number alone.
+- When you rate a position yourself without the tool, say that it is your own estimate.
+- The player disagrees with a score? Write down the spot and the reason, it is the best way to improve it.
+
 ## Legal is not enough: does it make sense?
 Before suggesting a line or a card, check it like a strong player:
 - What does it add to the end board, compared to the simpler line? Name it.

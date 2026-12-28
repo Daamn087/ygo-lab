@@ -1,0 +1,41 @@
+title: Shamanknight trigger on their turn
+deck: ../deck-recycle-test.txt
+hand: War Chief; Princess; Amazoness Call; Infinite Imperm; Ash Blossom
+opp_hand: Goblindbergh
+
+steps:
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Mirror Wall
+activate Amazoness Call
+pick War Chief
+option GY
+activate Dramatic Rescue @gy
+pick War Chief
+expect banished: Dramatic Rescue
+summon Princess
+activate Princess
+pick Dramatic Rescue
+special Shamanite
+pick Forbidden Spell; Princess
+activate Shamanite
+pick Dramatic Rescue
+set Dramatic Rescue
+end
+opp: summon Goblindbergh
+activate Dramatic Rescue @set
+pick Shamanite
+pick Alluring
+expect gy has: Dramatic Rescue
+activate Dramatic Rescue @gy
+pick Princess
+expect gy has: Dramatic Rescue
+expect field: Instant Kill; Alluring

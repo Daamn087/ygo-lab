@@ -3,6 +3,7 @@ import ctypes as C
 import struct
 import platform
 import sys
+from functools import cache
 
 from . import ignis
 from .paths import DELTA, SCRIPTS
@@ -79,6 +80,15 @@ def library():
     return lib
 
 
+@cache
+def source(name):
+    """Text of a card script, or None."""
+    for folder in ("", "official", "pre-release", "unofficial", "goat", "pre-errata"):
+        f = SCRIPTS / folder / name
+        if f.exists():
+            return f.read_bytes()
+
+
 class Duel:
     def __init__(self, decks, seed=(1, 2, 3, 4), lp=8000, hand=5, draw=1, flags=FLAGS, script=None):
         """decks: per player (main, extra) as passcodes, in the order the engine gets them (last = top).
@@ -138,12 +148,8 @@ class Duel:
             d.link_marker, d.defense = c["defense"], 0
 
     def _load(self, ptr, name):
-        for folder in ("", "official", "pre-release", "unofficial", "goat", "pre-errata"):
-            f = SCRIPTS / folder / name
-            if f.exists():
-                data = f.read_bytes()
-                return self.lib.OCG_LoadScript(ptr, data, len(data), name.encode())
-        return 0
+        data = source(name)
+        return self.lib.OCG_LoadScript(ptr, data, len(data), name.encode()) if data else 0
 
     def _read_script(self, _, ptr, name):
         return self._load(ptr, name.decode())
@@ -182,10 +188,10 @@ class Duel:
             pos += 6 * 4
         return out
 
-    def query(self, player, loc):
-        """[(code, position, [material codes])] or None for an empty zone."""
+    def query(self, player, loc, stats=False):
+        """[(code, position, [material codes])] or None for an empty zone. With stats also the current ATK and DEF."""
         n = C.c_uint32()
-        info = QueryInfo(0x1 | 0x2 | 0x10000, player, loc, 0, 0)
+        info = QueryInfo(0x1 | 0x2 | 0x10000 | (0x300 if stats else 0), player, loc, 0, 0)
         p = self.lib.OCG_DuelQueryLocation(self.ptr, C.byref(n), C.byref(info))
         buf = C.string_at(p, n.value)
         pos, out = 4, []
@@ -195,7 +201,7 @@ class Duel:
                 out.append(None)
                 pos += 2
                 continue
-            code = position = 0
+            code = position = atk = defense = 0
             mats = []
             while True:
                 size, flag = struct.unpack_from("<HI", buf, pos)
@@ -205,9 +211,13 @@ class Duel:
                     (code,) = struct.unpack("<I", body)
                 elif flag == 0x2:
                     (position,) = struct.unpack("<I", body)
+                elif flag == 0x100:
+                    (atk,) = struct.unpack("<i", body)
+                elif flag == 0x200:
+                    (defense,) = struct.unpack("<i", body)
                 elif flag == 0x10000:
                     mats = list(struct.unpack(f"<{len(body) // 4}I", body))[1:]
                 elif flag == 0x80000000:
                     break
-            out.append((code, position, mats))
+            out.append((code, position, mats, atk, defense) if stats else (code, position, mats))
         return out

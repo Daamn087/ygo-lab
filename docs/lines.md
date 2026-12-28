@@ -34,6 +34,7 @@ Card names can be shortened as long as they fit only one card of both decks. All
 | `pass` | knowingly skip a chance to chain |
 | `note text` | comment in the log, and in the chat of a scene |
 | `scene` | a scene starts here, see below |
+| `spot` | the choice that `./lab score` compares, see `docs/score.md` |
 | `expect field: A; B` | has to be exactly this. Also `set`, `backrow`, `hand`, `gy`, `banished`. `expect hand has: A` allows more |
 | `expect summons 4` | Summons this turn, for Nibiru |
 | `cannot activate X` | the test fails if this is legal |
@@ -49,6 +50,7 @@ If a draw after a search matters, add `shuffle: 1` to the head. The deck is then
 
 - Put `scene` in an open Main Phase of the first player, best right before `end` one turn earlier. Only the board is taken over, not effects that are used or still applied that turn.
 - Put a `note` directly after the step it talks about. Short sentences: the chat shows 85 characters per line.
+- If a note has the word "score" in it, the scene starts with a note that the score is a draft.
 - EDOPro writes `[Script Error]` in front of the notes. That is only its label for text from scripts.
 
 ## Limits

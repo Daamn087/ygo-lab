@@ -17,7 +17,7 @@ LOC_NAMES = {v: k for k, v in LOCS.items()}
 IDLE_VERBS = ("summon", "special", "reposition", "setmonster", "set", "activate")
 CHECKS = ("expect", "cannot")
 VERBS = IDLE_VERBS + CHECKS + ("pick", "yes", "no", "option", "zone", "position", "announce", "attack", "battle",
-                               "main2", "end", "pass", "note", "scene")
+                               "main2", "end", "pass", "note", "scene", "spot")
 FILLER = "Blue-Eyes White Dragon"
 
 
@@ -267,7 +267,10 @@ class Run:
             self.take_notes()
 
     def take_notes(self):
-        while self.step and self.step.verb == "note":
+        while self.step and self.step.verb in ("note", "spot"):
+            if self.step.verb == "spot":  # only for ./lab score
+                self.i += 1
+                continue
             self.notes.append((len(self.activations), bool(self.chain), self.step.arg))
             self.say(f"-- {self.step.arg}")
             self.i += 1
