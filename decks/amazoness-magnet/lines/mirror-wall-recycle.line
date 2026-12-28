@@ -1,0 +1,38 @@
+title: Mirror Wall sets the banished Rescue every Standby Phase
+deck: ../deck-recycle-test.txt
+hand: War Chief; Amazoness Call; Infinite Imperm; Ash Blossom; Droll
+opp_hand: Goblindbergh
+
+steps:
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Mirror Wall
+activate Amazoness Call
+pick War Chief
+option GY
+activate Dramatic Rescue @gy
+pick War Chief
+expect banished: Dramatic Rescue
+end
+activate Mirror Wall
+activate Mirror Wall
+pick Dramatic Rescue
+expect banished:
+expect set: Dramatic Rescue
+opp: summon Goblindbergh
+activate Dramatic Rescue @set
+pick Goblindbergh
+pick Alluring
+expect gy has: Dramatic Rescue
+opp: end
+activate Mirror Wall
+pick Dramatic Rescue
+expect set: Dramatic Rescue

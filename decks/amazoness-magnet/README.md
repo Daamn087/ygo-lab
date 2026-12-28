@@ -62,6 +62,7 @@ From a review of four games with Philipp, Dec 26 2026. Card texts unless it says
 | Making W:P on the own turn | the negate is gone by the time it matters |
 
 ## Ideas not tried yet
+- Recycling Amazoness Dramatic Rescue for the grind and the mirror (Dec 28 2026, played on the engine with `deck-recycle-test.txt`, not in the real list): Eyelluring Mirror Wall Sets it again in every Standby Phase (`mirror-wall-recycle`), Shamanite Shamanknight attaches a banished one, which goes to the GY when he leaves the field (`shamanknight-recycle`, `shamanknight-their-turn`).
 - Topologic Bomber Dragon: every Special Summon on their turn (Rescue, Fighter, Rakshasa) wipes the field, own monsters in Main Monster Zones too.
 - Speedroid Terrortop into Invoker as an extra way to Fighter, good with Number 75.
 - Elegant Tri-Mirror in the GY fuses with hand traps: Droll or Veiler + Alluring Dance = Possessed Destiny - Wynn; Ghost Ogre + an Xyz = Axon Kicker Oracle; Nibiru + War Chief = Flux Ochsenfeld.
