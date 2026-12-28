@@ -7,6 +7,7 @@
 - **A backup starter is worth more than the last percent.** It is the second way in when the main engine gets stopped. (Philipp, Dec 26 2026)
 - **OCG boards do not port over.** Many need cards that are forbidden in the TCG, for example Saryuja Skull Dread or Cross-Sheep. Check with `./lab card` first.
 - **Before targeting a boss monster, check what Summoned it.** The protection is often written on the other card, for example on Accel Synchro Stardust Dragon. (Dec 26 2026)
+- **An unaffected boss does not beat a wipe if its materials have to survive first.** Count the bodies on the field before it arrives, and compare it with what the same bodies already make. (Philipp, Dec 28 2026)
 
 ## Mistakes of the agent, so they do not happen again
 - Rakshasa was explained as "three names". It counts monsters, not names. Always quote the text before counting anything.

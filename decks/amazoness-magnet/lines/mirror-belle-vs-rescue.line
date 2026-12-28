@@ -1,9 +1,8 @@
-title: Mirror, going second: one Spellcaster into Gouki The Powerload Ogre
+title: Mirror: Ghost Belle negates the GY effect of Rescue
 deck: ../deck-recycle-test.txt
 hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Droll
-opp_hand: Amazoness Spellcaster - Forbidden Spell Dance
+opp_hand: Amazoness Spellcaster - Forbidden Spell Dance; Ghost Belle & Haunted Mansion
 opp_deck: Amazoness Spellcaster - Forbidden Spell Dance; Amazoness Fighter - Instant Kill Dance; Harpie Lady - Alluring Dance; Amazoness Princess; Amazoness War Chief; Elegant Tri-Mirror; Amazoness Dramatic Rescue; Harpie & Amazoness Rakshasa Formation; Amazoness Call
-opp_draw: Blue-Eyes White Dragon
 opp_extra: S:P Little Knight; Gouki The Powerload Ogre; Tornado Dragon; Faisan, Hunting Scout of the Deep Forest; Traptrix Pinguicula; Shamanite Shamanknight
 
 steps:
@@ -36,32 +35,7 @@ set Dramatic Rescue
 set Rakshasa
 end
 opp: summon Forbidden Spell
-opp: activate Forbidden Spell
-opp: pick Instant Kill
-opp: activate Instant Kill
-opp: activate Instant Kill
-opp: pick Dramatic Rescue
-opp: activate Dramatic Rescue @set
-opp: pick Swordmaster
-opp: pick Princess
-opp: activate Princess
-opp: pick Amazoness Call
-opp: activate Amazoness Call @hand
-opp: pick War Chief
-opp: option Add
-opp: activate War Chief
-opp: special S:P
-opp: pick Instant Kill; War Chief
-opp: special Gouki
-opp: pick S:P; Forbidden Spell; Princess
-activate Dramatic Rescue @set
-pick Gouki
-pick War Chief
-activate Rakshasa
-pick Forbidden Spell
-yes
-option 3+
-opp: expect field: Gouki
-opp: battle
-opp: attack Gouki
-opp: pick Emeral
+activate Dramatic Rescue @gy
+opp: activate Ghost Belle
+expect banished: Dramatic Rescue
+expect gy has: War Chief
