@@ -269,7 +269,7 @@ def main():
     q.add_argument("--me", default="Player", help="name of the first player in the line")
     q.add_argument("--opponent", default="Opponent")
 
-    q = add("score", cmd_score, "compare your choices at the 'spot' step of a line, over the hands the opponent could have")
+    q = add("score", cmd_score, "draft: compare your choices at the 'spot' step of a line, over the hands the opponent could have")
     q.add_argument("line")
     q.add_argument("--hands", type=int, default=30, help="random hands from the assumed decklist")
     q.add_argument("--playouts", type=int, default=100, help="per hand and choice, more is slower and more careful")

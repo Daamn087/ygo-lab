@@ -55,6 +55,13 @@ class Scene(unittest.TestCase):
         run = SceneRun(other, Run(other).play().scene, lua.read_text()).play()
         self.assertEqual(run.duel.printed, ["Start."])
 
+    def test_a_score_in_the_notes_is_marked_as_a_draft(self):
+        from ygolab.value import DRAFT
+
+        shown = lambda steps: DRAFT[:40] in self.write(steps)[2].read_text()
+        self.assertTrue(shown(START + ASH.replace("It is negated.", "Score +72 against +52.")))
+        self.assertFalse(shown(START + ASH))
+
     def test_a_line_without_a_scene_is_refused(self):
         from ygolab.line import LineError
 

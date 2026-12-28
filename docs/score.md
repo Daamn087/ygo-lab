@@ -1,4 +1,6 @@
-# Score: which choice was better?
+# Score: which choice was better? (draft)
+
+> **Work in progress.** The score is a hint, not a verdict. Everybody here can improve it, see "Help to improve it" at the end. Always say that it is a draft when you show a score to somebody.
 
 `./lab score my.line` compares every legal choice at one spot, over many hands the opponent could have.
 
@@ -55,3 +57,11 @@ Every unknown card is replaced by a random card from the assumed list. For each 
 - Random hands ignore hints from how the opponent played.
 - The assumed list decides a lot. Try a second list when the result is close, and say which list was used.
 - Do not use it in the middle of a combo, or for cards without a tested script.
+
+## Help to improve it
+Changes go through a pull request, see "Working together" in `AGENTS.md`. Good places to start:
+- **A score looks wrong to you**: open an issue with the line file, the choice you would make and the reason. No code needed.
+- **Guessed weights**: `GUESSED` in `ygolab/value.py`. Say why your number is better, best with a spot where it matters.
+- **What a card can do**: `roles()` in `ygolab/value.py`, for example a negate that is not found or whose condition is ignored.
+- **Newer duels** for the measured weights: `tools/fit_value.py`.
+- **The search**: `Search` in `ygolab/score.py`, for example the next turn, or players who do not see each other's hands.

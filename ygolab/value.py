@@ -63,6 +63,8 @@ MEASURED = dict(lp=1.0, low_lp=-1.8, hand=1.0, monster=2.3, token=0.0, set=1.2, 
 GUESSED = dict(negate=2.0, stop=1.2, handtrap=0.7, threat=2.0)
 WEIGHTS = MEASURED | GUESSED
 SLOPE = 0.21  # how fast an advantage of one card turns into wins
+# Shown wherever a player sees a score: in the report and in the chat of a scene.
+DRAFT = "Draft score, work in progress: a hint, not a verdict. Everybody here can improve it, see docs/score.md."
 
 
 def cards_ahead(factors, weights=WEIGHTS):

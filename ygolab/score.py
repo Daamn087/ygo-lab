@@ -20,7 +20,7 @@ from .deck import Deck, code
 from .line import Line, LineError, Option, Reader, Run
 from .live import PROMPTS, Seat, sums
 from .scene import SceneRun, script
-from .value import GUESSED, WEIGHTS, compare, points
+from .value import DRAFT, GUESSED, WEIGHTS, compare, points
 
 MANY = 40  # different selections of cards that are considered at once
 LONG = 250  # decisions, then a playout is stopped
@@ -348,7 +348,7 @@ def report(path, hands=30, playouts=100, real=False):
     found = {o: v[real:] for o, v in found.items()}
     order = ranking(found)
     value = {o: scores(v) for o, v in found.items()}
-    out = [f"{hands} possible hands of the opponent. +100 = you won this turn, 0 = even, -100 = you lost", "",
+    out = [DRAFT, "", f"{hands} possible hands of the opponent. +100 = you won this turn, 0 = even, -100 = you lost", "",
            f"{'score':>6} {'you win':>8} {'you lose':>9}  choice"]
     ends = {o: [x for hand in v for x in hand] for o, v in found.items()}
     for o in order:
