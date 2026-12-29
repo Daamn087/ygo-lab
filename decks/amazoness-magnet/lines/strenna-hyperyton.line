@@ -1,0 +1,17 @@
+title: Swordmaster Tributes Strenna on the own turn for Hyperyton
+deck: ../deck-strenna-test.txt
+start: strenna-swordmaster.line
+drop: 16
+
+steps:
+activate Swordmaster
+pick Strenna
+pick Princess
+activate Strenna
+pick Hyperyton
+yes
+end
+opp: summon Goblindbergh
+opp: activate Goblindbergh
+activate Hyperyton
+expect field: Swordmaster; Princess; Hyperyton

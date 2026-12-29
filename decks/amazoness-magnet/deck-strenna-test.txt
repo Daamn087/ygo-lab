@@ -1,0 +1,81 @@
+# Test list for the Rikka Queen Strenna lines, not the real deck. Same Main Deck as deck.txt.
+
+[main]
+3 Amazoness War Chief
+2 Amazoness Spellcaster - Forbidden Spell Dance
+1 Amazoness Princess
+2 Amazoness Fighter - Instant Kill Dance
+1 Reinforcement of the Army
+2 Harpie Lady - Alluring Dance
+1 Elegant Tri-Mirror
+3 Amazoness Call
+1 Harpie & Amazoness Rakshasa Formation
+3 Amazoness Dramatic Rescue
+3 Infinite Impermanence
+3 Ash Blossom & Joyous Spring
+3 Dominus Purge
+3 Mulcharmy Fuwalos
+2 Ghost Ogre & Snow Rabbit
+1 Droll & Lock Bird
+1 Conduction Warrior Linear Magnum Plus Minus
+2 Magnet Bonding
+1 Magnet Warrior Sigma Plus
+1 Magnet Warrior Sigma Minus
+1 Beta The Electromagnet Warrior
+
+[extra]
+1 Amazoness Swordmaster
+1 Amazoness Augusta
+1 Faisan, Hunting Scout of the Deep Forest
+1 Rikka Queen Strenna
+1 Conduction Warrior Plasma Magnum
+1 I:P Masquerena
+1 S:P Little Knight
+1 Teardrop the Rikka Queen
+1 Sacred Tree Beast, Hyperyton
+1 Nerva the Power Patron of Creation
+1 Decode Talker Integration
+1 Gallant Granite
+1 Rasterliger
+1 Squeeze, the Full Moon of Raise Moon - JACKPOT!
+1 Raidraptor - Arsenal Falcon
+
+[side]
+1 Amazoness Pet Liger King
+1 Revolution Synchron
+1 Fiendsmith Engraver
+1 K9-X Forced Release
+1 "A Case for K9"
+1 Fiendsmith's Requiem
+1 Imperial Princess Quinquery
+1 Infinitrack River Stormer
+1 Tellusion the Magna Warrior
+1 Conduction Warrior Linear Magnum Plus Minus
+1 Magnet Bonding
+1 Expurrely Noir
+1 Exstellarknight Constellar Ptolemy Ω7
+1 Odd-Eyes Absolute Dragon
+1 The Undying Legion
+
+[group:amazoness starter]
+Amazoness War Chief
+Amazoness Spellcaster - Forbidden Spell Dance
+Amazoness Princess
+Amazoness Fighter - Instant Kill Dance
+Reinforcement of the Army
+Harpie Lady - Alluring Dance
+Elegant Tri-Mirror
+Amazoness Call
+
+[group:magnet starter]
+Conduction Warrior Linear Magnum Plus Minus
+Magnet Bonding
+Beta The Electromagnet Warrior
+
+[group:non-engine]
+Infinite Impermanence
+Ash Blossom & Joyous Spring
+Dominus Purge
+Mulcharmy Fuwalos
+Ghost Ogre & Snow Rabbit
+Droll & Lock Bird
