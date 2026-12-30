@@ -31,3 +31,6 @@
 - [Engine] Vallon, the Super Psy Skyblaster chained to Harpie & Amazoness Rakshasa Formation lowers its count by flipping an Amazoness monster face-down. If Rakshasa destroys him, his GY effect can destroy a Set Amazoness Dramatic Rescue. (mirror-vallon-zeus.line, mirror-vallon-wiped.line, Dec 28 2026)
 - [Engine] Rikka Queen Strenna Tributed with material triggers after a cost (Amazoness Swordmaster, Decode Talker Integration), a Tribute Summon (Amazoness War Chief) and the Summoning condition of Nerva the Power Patron of Creation. When Tributed as a cost, her effect starts a new chain after the current one. (strenna-*.line, Dec 29 2026)
 - [Engine] K9-ØØ "Hound" survives "destroy all" of Harpie & Amazoness Rakshasa Formation in the turn it is Summoned, but can be taken by its "2+" effect. (mirror-hound-vs-rakshasa.line, Dec 28 2026)
+- [Engine] Majespecter Draco - Ryu triggers when Amazoness Swordmaster or Fiendsmith's Requiem Tributes a monster as a cost. (draco-*.line, requiem-draco.line, Dec 30 2026)
+- [Engine] Droll & Lock Bird returned to the hand by Amazoness Dramatic Rescue, chained to the opponent's search, can be activated after that search resolves. (requiem-droll-rescue.line, Dec 30 2026)
+- [Engine] Majespecter Tempest can Tribute Majespecter Draco - Ryu himself, because he is a WIND Spellcaster. (requiem-draco-their-turn.line, Dec 30 2026)

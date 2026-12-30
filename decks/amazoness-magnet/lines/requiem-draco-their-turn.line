@@ -1,0 +1,14 @@
+title: Combined board, Tempest and Desirae on their turn
+deck: ../deck-tribute-test.txt
+hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+opp_hand: Goblindbergh; Marauding Captain
+start: requiem-draco.line
+
+steps:
+end
+opp: summon Goblindbergh
+opp: activate Goblindbergh
+activate Tempest
+pick Draco - Ryu
+expect field: Swordmaster; Desirae
+expect set: Dramatic Rescue

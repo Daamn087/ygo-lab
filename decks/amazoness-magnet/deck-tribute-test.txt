@@ -1,0 +1,41 @@
+# Test list for the Tribute and Fiendsmith bridges, not the real deck.
+
+[main]
+3 Amazoness War Chief
+3 Amazoness Spellcaster - Forbidden Spell Dance
+1 Amazoness Princess
+2 Amazoness Fighter - Instant Kill Dance
+1 Reinforcement of the Army
+2 Harpie Lady - Alluring Dance
+1 Elegant Tri-Mirror
+3 Amazoness Call
+1 Harpie & Amazoness Rakshasa Formation
+3 Amazoness Dramatic Rescue
+3 Infinite Impermanence
+3 Ash Blossom & Joyous Spring
+3 Dominus Purge
+3 Mulcharmy Fuwalos
+2 Ghost Ogre & Snow Rabbit
+1 Droll & Lock Bird
+1 Majespecter Unicorn - Kirin
+1 Majespecter Toad - Ogama
+1 Majespecter Tempest
+1 Fiendsmith Engraver
+1 Lacrima the Crimson Tears
+
+[extra]
+1 Amazoness Swordmaster
+1 Amazoness Augusta
+1 Majespecter Draco - Ryu
+1 Evilswarm Exciton Knight
+1 Fiendsmith's Requiem
+1 Fiendsmith's Sequence
+1 Fiendsmith's Desirae
+1 Xyz Armor Torpedo
+1 Proxy F Magician
+1 Favorite HERO Shining Flare Wingman
+1 I:P Masquerena
+1 S:P Little Knight
+1 Number 75: Bamboozling Gossip Shadow
+1 Rikka Queen Strenna
+1 Teardrop the Rikka Queen

@@ -1,0 +1,45 @@
+title: One War Chief, Torpedo and Shining Flare Wingman draw three
+deck: ../deck-tribute-test.txt
+hand: War Chief; Infinite Imperm; Ash Blossom; Fuwalos; Droll
+opp_hand: Goblindbergh; Marauding Captain
+
+steps:
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+activate Alluring
+pick Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Alluring
+activate Swordmaster
+pick Princess
+pick Dramatic Rescue
+activate Princess
+pick Rakshasa
+activate Dramatic Rescue @gy
+pick Forbidden Spell
+summon Forbidden Spell
+special Torpedo
+pick Forbidden Spell; Princess
+activate Torpedo
+special Proxy F
+pick Torpedo; Instant Kill
+activate Proxy F
+pick Wingman
+pick Swordmaster; Proxy F
+activate Wingman
+pick Proxy F; Torpedo; Princess; Instant Kill; War Chief
+set Dramatic Rescue
+set Rakshasa
+expect field: Wingman; Alluring

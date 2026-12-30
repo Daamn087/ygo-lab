@@ -1,0 +1,55 @@
+title: One War Chief, Droll goes from the Deck to the hand
+deck: ../deck-tribute-test.txt
+hand: War Chief; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+opp_hand: Goblindbergh; Marauding Captain
+
+steps:
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Swordmaster
+pick Instant Kill
+special Draco - Ryu
+pick Instant Kill; Instant Kill
+activate Dramatic Rescue @gy
+pick Forbidden Spell
+summon Forbidden Spell
+activate Swordmaster
+pick Forbidden Spell
+pick Swordmaster
+activate Draco - Ryu
+pick Instant Kill
+pick Droll
+activate Alluring
+pick Droll
+activate Alluring
+pick Rakshasa
+expect hand has: Droll
+activate Rakshasa
+pick Instant Kill
+no
+activate Tri-Mirror @gy
+pick Augusta
+pick Swordmaster; Instant Kill
+activate Augusta
+pick Princess
+activate Princess
+pick Dramatic Rescue
+special I:P
+pick Princess; Alluring
+set Dramatic Rescue
+expect field: Augusta; Draco - Ryu; I:P
+expect set: Dramatic Rescue
+expect hand has: Droll

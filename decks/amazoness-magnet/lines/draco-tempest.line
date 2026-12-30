@@ -1,0 +1,61 @@
+title: One War Chief, Draco - Ryu Sets Majespecter Tempest
+deck: ../deck-tribute-test.txt
+hand: War Chief; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+opp_hand: Goblindbergh; Marauding Captain
+
+steps:
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+activate Alluring
+pick Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Alluring
+activate Swordmaster
+pick Princess
+pick Dramatic Rescue
+activate Princess
+pick Rakshasa
+special Draco - Ryu
+pick Instant Kill; Alluring
+activate Dramatic Rescue @gy
+pick Forbidden Spell
+summon Forbidden Spell
+activate Swordmaster
+pick Princess
+pick Forbidden Spell
+activate Draco - Ryu
+pick Instant Kill
+pick Toad
+activate Toad
+pick Tempest
+set Dramatic Rescue
+set Rakshasa
+expect field: Swordmaster; Draco - Ryu; Toad; Forbidden Spell
+expect set: Dramatic Rescue; Rakshasa; Tempest
+end
+opp: summon Goblindbergh
+opp: activate Goblindbergh
+opp: pick Marauding Captain
+activate Swordmaster
+pick Forbidden Spell
+pick Marauding Captain
+activate Draco - Ryu
+pick Alluring
+pick Kirin
+activate Kirin
+pick Kirin
+pick Goblindbergh
+expect field: Swordmaster; Draco - Ryu; Toad
+expect set: Dramatic Rescue; Rakshasa; Tempest
