@@ -1,0 +1,15 @@
+title: Georgius board against a Spell and a monster effect
+deck: ../deck.txt
+hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+opp_hand: Pot of Greed; Goblindbergh; Marauding Captain
+start: georgius.line
+
+steps:
+end
+opp: activate Pot of Greed
+activate Georgius
+pick Luin
+opp: summon Goblindbergh
+opp: activate Goblindbergh
+activate Areadbhair
+pick Luin

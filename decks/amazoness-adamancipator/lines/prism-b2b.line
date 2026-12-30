@@ -1,0 +1,59 @@
+title: One Spellcaster, Prism brings Kewl Tune B2B
+deck: ../deck-tuners-test.txt
+hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+opp_hand: Cyber Dragon; Goblindbergh; Marauding Captain
+
+steps:
+summon Forbidden Spell
+activate Forbidden Spell
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+activate Alluring
+pick Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Alluring
+activate Swordmaster
+pick Instant Kill
+pick Dramatic Rescue
+special Gallant Granite
+pick Instant Kill; Alluring
+activate Gallant Granite
+pick Instant Kill
+option Deck
+pick Researcher
+activate Researcher
+activate Dramatic Rescue @gy
+pick Instant Kill
+activate Instant Kill
+special Prism
+pick Researcher; Instant Kill; Instant Kill
+activate Prism
+pick B2B
+set Dramatic Rescue
+expect field: Swordmaster; Granite; Prism; B2B
+end
+opp: special Cyber Dragon
+opp: summon Goblindbergh
+opp: activate Goblindbergh
+activate B2B
+pick Researcher
+activate Dramatic Rescue @set
+pick Goblindbergh
+pick War Chief
+option Special
+yes
+pick Clear Wing
+pick Researcher; War Chief
+opp: pick Marauding Captain
+activate Clear Wing
+pick Cyber Dragon

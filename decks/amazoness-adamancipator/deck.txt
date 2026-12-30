@@ -1,0 +1,41 @@
+# Test list, engine on its own. Not a finished deck.
+
+[main]
+3 Amazoness War Chief
+3 Amazoness Spellcaster - Forbidden Spell Dance
+1 Amazoness Princess
+2 Amazoness Fighter - Instant Kill Dance
+1 Reinforcement of the Army
+2 Harpie Lady - Alluring Dance
+1 Elegant Tri-Mirror
+3 Amazoness Call
+1 Harpie & Amazoness Rakshasa Formation
+3 Amazoness Dramatic Rescue
+3 Infinite Impermanence
+3 Ash Blossom & Joyous Spring
+3 Dominus Purge
+3 Mulcharmy Fuwalos
+2 Ghost Ogre & Snow Rabbit
+1 Droll & Lock Bird
+1 Adamancipator Researcher
+1 Adamancipator Conductor
+1 Adamancipator Crystal - Tiamite
+1 Half Slice of Nickeline
+1 Adamancipator Resonance
+
+[extra]
+1 Amazoness Swordmaster
+1 Gallant Granite
+1 Accel Synchro Stardust Dragon
+1 Stardust Dragon
+1 Swordsoul Supreme Sovereign - Chengying
+1 Naturia Barkion
+1 Adamancipator Risen - Tiamite
+1 Adamancipator Risen - Dragite
+1 Adamancipator Luminous
+1 Crystron Halqifibrax Prism
+1 Dragunity Lord - Georgius
+1 Dragunity Knight - Luin
+1 Dragunity Knight - Areadbhair
+1 Dragunity Knight - Areus
+1 I:P Masquerena

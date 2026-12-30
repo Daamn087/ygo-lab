@@ -37,3 +37,4 @@
 - [Engine] The negation of Amazoness Swordmaster does not end with the turn. It lasts while the monster stays face-up. The Japanese text has no end either. (swordmaster-negation-lasts.line, Dec 30 2026)
 - [Engine] Cyber Slash Harpie Lady can be Synchro Summoned with Harpie Lady - Alluring Dance as the Tuner and Amazoness Fighter - Instant Kill Dance. She can be chained to our own Amazoness Dramatic Rescue. (cyber-slash.line, Dec 30 2026)
 - [Engine] Traptrix Sera triggers when Amazoness Dramatic Rescue or Dominus Purge is activated, Purge from the hand too. (sera.line, purge-sera.line, Dec 30 2026)
+- [Engine] The GY effect of Amazoness Dramatic Rescue can only be activated on the own turn. The Japanese note calls it an ignition effect. (Dec 31 2026)

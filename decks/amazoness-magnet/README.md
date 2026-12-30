@@ -59,6 +59,8 @@ From a review of four games with Philipp, Dec 26 2026. Card texts unless it says
 | Odd-Eyes Absolute into Vortex | only works with an Amazoness Pendulum brick in the Deck |
 | Second Arsenal Falcon line | the first Falcon already does the same, no reason to repeat it |
 | Jinzo trap lock | traps are no threat when going first |
+| Traptrix Pinguicula into Sera and Pudica | Philipp does not like the engine (Dec 31 2026) |
+| Majespecter Unicorn - Kirin for Draco - Ryu | not worth a brick, only Droll & Lock Bird is a good target (Philipp, Dec 31 2026) |
 | Making W:P on the own turn | the negate is gone by the time it matters |
 | Gouki The Powerload Ogre in the mirror | needs four bodies, so Rakshasa wipes them first; with that many S:P, Unicorn, Accesscode is better; one attacker puts no pressure on the opponent (Philipp, Dec 28 2026) |
 

@@ -1,0 +1,62 @@
+title: One Spellcaster, Researcher finds Nickeline
+deck: ../deck-tuners-test.txt
+hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+draw: Half Slice of Nickeline
+opp_hand: Goblindbergh; Marauding Captain
+
+steps:
+summon Forbidden Spell
+activate Forbidden Spell
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+activate Alluring
+pick Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Alluring
+activate Swordmaster
+pick Princess
+pick Dramatic Rescue
+activate Princess
+pick Rakshasa
+special Gallant Granite
+pick Instant Kill; Alluring
+activate Gallant Granite
+pick Instant Kill
+option Deck
+pick Researcher
+activate Researcher
+activate Researcher
+yes
+pick Nickeline
+activate Nickeline
+pick Analyzer
+special Stardust Charge
+pick Researcher; Nickeline
+zone 4
+activate Stardust Charge
+activate Nickeline
+special Prism
+pick Granite; Analyzer; Stardust Charge
+activate Prism
+pick Luin
+special Georgius
+pick Prism; Luin
+activate Luin
+pick Georgius
+activate Georgius
+pick Areadbhair
+activate Dramatic Rescue @gy
+pick Instant Kill
+activate Instant Kill
+set Dramatic Rescue
+set Rakshasa

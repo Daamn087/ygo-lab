@@ -1,0 +1,55 @@
+title: One War Chief, Accel Synchro Stardust brings Researcher back
+deck: ../deck.txt
+hand: War Chief; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+opp_hand: Goblindbergh; Marauding Captain
+
+steps:
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+activate Alluring
+pick Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Alluring
+activate Swordmaster
+pick Princess
+pick Dramatic Rescue
+activate Princess
+pick Rakshasa
+special Gallant Granite
+pick Instant Kill; Alluring
+activate Gallant Granite
+pick Instant Kill
+option Deck
+pick Researcher
+activate Researcher
+activate Dramatic Rescue @gy
+pick Forbidden Spell
+summon Forbidden Spell
+special Accel Synchro
+pick Researcher; Princess; Forbidden Spell
+activate Accel Synchro
+pick Researcher
+set Dramatic Rescue
+set Rakshasa
+end
+opp: summon Goblindbergh
+opp: activate Goblindbergh
+opp: pick Marauding Captain
+activate Accel Synchro
+pick Stardust Dragon
+pick Chengying
+pick Researcher; Stardust Dragon
+expect field: Swordmaster; Granite; Chengying
+expect set: Dramatic Rescue; Rakshasa

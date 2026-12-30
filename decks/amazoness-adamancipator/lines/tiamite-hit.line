@@ -1,0 +1,67 @@
+title: One Spellcaster, full board when Researcher finds Crystal - Tiamite
+deck: ../deck.txt
+hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+draw: Adamancipator Crystal - Tiamite
+opp_hand: Goblindbergh; Marauding Captain
+
+steps:
+summon Forbidden Spell
+activate Forbidden Spell
+pick War Chief
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Dramatic Rescue
+pick War Chief
+pick Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+activate Alluring
+pick Forbidden Spell
+pick Swordmaster
+pick Forbidden Spell; War Chief
+activate Alluring
+activate Swordmaster
+pick Princess
+pick Dramatic Rescue
+activate Princess
+pick Rakshasa
+special Gallant Granite
+pick Instant Kill; Alluring
+zone emz
+activate Gallant Granite
+pick Instant Kill
+option Deck
+pick Researcher
+activate Researcher
+activate Researcher
+yes
+pick Crystal - Tiamite
+activate Crystal - Tiamite
+pick Conductor
+yes
+pick Conductor
+special Risen - Tiamite
+pick Conductor; Crystal - Tiamite
+activate Risen - Tiamite
+pick Resonance
+activate Dramatic Rescue @gy
+pick Instant Kill
+activate Instant Kill
+special Prism
+pick Granite; Researcher; Instant Kill
+activate Prism
+pick Luin
+special Georgius
+pick Prism; Luin
+activate Luin
+pick Georgius
+activate Georgius
+pick Areadbhair
+set Dramatic Rescue
+set Rakshasa
+set Resonance
+expect field: Swordmaster; Princess; Risen - Tiamite; Georgius; Areadbhair
+expect set: Dramatic Rescue; Rakshasa; Resonance
