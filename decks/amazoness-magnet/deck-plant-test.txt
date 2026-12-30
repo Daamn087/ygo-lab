@@ -1,0 +1,41 @@
+# Test list for the Synchro, Plant and Rock bridges, not the real deck.
+
+[main]
+3 Amazoness War Chief
+3 Amazoness Spellcaster - Forbidden Spell Dance
+1 Amazoness Princess
+2 Amazoness Fighter - Instant Kill Dance
+1 Reinforcement of the Army
+2 Harpie Lady - Alluring Dance
+1 Elegant Tri-Mirror
+3 Amazoness Call
+1 Harpie & Amazoness Rakshasa Formation
+3 Amazoness Dramatic Rescue
+3 Infinite Impermanence
+3 Ash Blossom & Joyous Spring
+3 Dominus Purge
+3 Mulcharmy Fuwalos
+2 Ghost Ogre & Snow Rabbit
+1 Droll & Lock Bird
+1 Traptrix Pudica
+1 Traptrix Myrmeleo
+1 Hellebore the Rikka Fairy
+1 Majespecter Toad - Ogama
+1 Majespecter Tempest
+
+[extra]
+1 Amazoness Swordmaster
+1 Amazoness Augusta
+1 Cyber Slash Harpie Lady
+1 Adamancipator Luminous
+1 Traptrix Pinguicula
+1 Traptrix Sera
+1 Meliae of the Trees
+1 Majespecter Draco - Ryu
+1 Baromet the Sacred Sheep Shrub
+1 Daigusto Emeral
+1 Xyz Armor Torpedo
+1 Proxy F Magician
+1 Favorite HERO Shining Flare Wingman
+1 I:P Masquerena
+1 S:P Little Knight

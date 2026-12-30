@@ -34,3 +34,6 @@
 - [Engine] Majespecter Draco - Ryu triggers when Amazoness Swordmaster or Fiendsmith's Requiem Tributes a monster as a cost. (draco-*.line, requiem-draco.line, Dec 30 2026)
 - [Engine] Droll & Lock Bird returned to the hand by Amazoness Dramatic Rescue, chained to the opponent's search, can be activated after that search resolves. (requiem-droll-rescue.line, Dec 30 2026)
 - [Engine] Majespecter Tempest can Tribute Majespecter Draco - Ryu himself, because he is a WIND Spellcaster. (requiem-draco-their-turn.line, Dec 30 2026)
+- [Engine] The negation of Amazoness Swordmaster does not end with the turn. It lasts while the monster stays face-up. The Japanese text has no end either. (swordmaster-negation-lasts.line, Dec 30 2026)
+- [Engine] Cyber Slash Harpie Lady can be Synchro Summoned with Harpie Lady - Alluring Dance as the Tuner and Amazoness Fighter - Instant Kill Dance. She can be chained to our own Amazoness Dramatic Rescue. (cyber-slash.line, Dec 30 2026)
+- [Engine] Traptrix Sera triggers when Amazoness Dramatic Rescue or Dominus Purge is activated, Purge from the hand too. (sera.line, purge-sera.line, Dec 30 2026)
