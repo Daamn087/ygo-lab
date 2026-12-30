@@ -12,5 +12,5 @@ List: `deck.txt`, from https://www.duelingbook.com/deck?id=21427991. Paused: Phi
 - Imperial Princess Quinquery is the only useful Rank 5: she revives War Chief.
 
 ## Rejected
-- Infinitrack River Stormer: dead end.
+- Infinitrack River Stormer: dead end in the K9 version. Works in `decks/amazoness-revolution` (Dec 31 2026).
 - Harpie Lady - Elegant Egotist and Amazoness Pride: not in the Immortal Phoenix TCG set.

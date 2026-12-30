@@ -1,0 +1,11 @@
+title: Only Fighter and Revolution Synchron
+deck: ../deck.txt
+hand: Instant Kill; Revolution; Infinite Imperm; Ash Blossom; Fuwalos
+
+steps:
+summon Instant Kill
+activate Instant Kill
+pick Dramatic Rescue
+special Clear Wing Synchro
+pick Revolution; Instant Kill
+activate Revolution @gy
