@@ -1,0 +1,38 @@
+# deck-trif.txt with Shooting Riser Dragon instead of Faisan, for the one-card line.
+
+[main]
+3 Amazoness War Chief
+2 Amazoness Spellcaster - Forbidden Spell Dance
+1 Amazoness Princess
+2 Amazoness Fighter - Instant Kill Dance
+1 Reinforcement of the Army
+1 Pot of Prosperity
+3 Harpie Lady - Alluring Dance
+3 Elegant Tri-Mirror
+3 Amazoness Call
+1 Harpie & Amazoness Rakshasa Formation
+3 Amazoness Dramatic Rescue
+3 Dominus Purge
+3 Infinite Impermanence
+1 Revolution Synchron
+3 Ash Blossom & Joyous Spring
+3 Ghost Ogre & Snow Rabbit
+3 Mulcharmy Fuwalos
+1 Droll & Lock Bird
+
+[extra]
+1 Amazoness Swordmaster
+1 Amazoness Augusta
+1 Shooting Riser Dragon
+1 Infinitrack River Stormer
+1 Odd-Eyes Solblaze Dragon
+1 Zalen the Shackled Dragon
+1 Kewl Tune RS
+1 Dragunity Knight - Luin
+1 Crystron Halqifibrax Prism
+1 Dragunity Lord - Georgius
+1 I:P Masquerena
+1 S:P Little Knight
+1 Knightmare Unicorn
+1 Accesscode Talker
+1 Evilswarm Exciton Knight

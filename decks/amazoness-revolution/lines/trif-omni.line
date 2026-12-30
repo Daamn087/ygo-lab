@@ -1,0 +1,69 @@
+title: Trif Gaming, two cards into three negates
+deck: ../deck-trif.txt
+hand: War Chief; Amazoness Call; Infinite Imperm; Ash Blossom; Fuwalos
+draw: Ghost Ogre
+opp_hand: Goblindbergh; Marauding Captain
+
+steps:
+activate War Chief
+activate War Chief
+pick Dramatic Rescue
+activate Amazoness Call
+pick Forbidden Spell
+option Add
+summon Forbidden Spell
+activate Forbidden Spell
+pick Instant Kill
+activate Instant Kill
+activate Instant Kill
+pick Tri-Mirror
+activate Tri-Mirror
+activate Forbidden Spell
+activate Dramatic Rescue @set
+pick Forbidden Spell
+activate Alluring
+pick Forbidden Spell
+pick War Chief
+pick Swordmaster
+pick Forbidden Spell; Instant Kill
+activate Alluring
+activate Swordmaster
+pick Princess
+pick Rakshasa
+activate Princess
+pick Dramatic Rescue
+special River Stormer
+pick War Chief; War Chief
+activate River Stormer
+pick War Chief
+option hand
+activate Tri-Mirror @gy
+activate Dramatic Rescue @gy
+pick Forbidden Spell
+pick Augusta
+pick Swordmaster; Forbidden Spell
+activate Augusta
+pick War Chief
+special Solblaze
+pick Revolution; War Chief
+special Prism
+pick Solblaze; River Stormer; Augusta
+activate Prism
+pick RS
+activate Solblaze @gy
+pick Swordmaster; River Stormer
+activate Revolution @gy
+special Georgius
+pick Prism; Solblaze
+activate Georgius
+pick Luin
+special Zalen
+pick Revolution; Luin
+activate Luin
+pick Georgius
+special I:P
+pick Princess; Alluring
+set Dramatic Rescue
+set Rakshasa
+expect field: RS; Georgius; Zalen; I:P
+expect set: Dramatic Rescue; Rakshasa

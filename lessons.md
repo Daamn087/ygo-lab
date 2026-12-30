@@ -14,3 +14,4 @@
 - "Checked by a small script" only meant zones and copies. Only the engine checks chains and timing.
 - Zones were ignored on the opponent's turn. Five full Main Monster Zones turn off every "Special Summon, then …" trap.
 - A better line was only tested against the opponent's play from the real game. Without the kill he would have played differently and been far ahead. Test against the best answer. (Philipp, Dec 26 2026)
+- Lines were built from scratch although a YCS champion's guide for the same deck was already linked in the deck README. Watch the best existing guide first, then look for improvements. (Philipp, Dec 31 2026)

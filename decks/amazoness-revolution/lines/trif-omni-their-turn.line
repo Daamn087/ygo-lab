@@ -1,0 +1,17 @@
+title: Trif Gaming's board on their turn
+deck: ../deck-trif.txt
+hand: War Chief; Amazoness Call; Infinite Imperm; Ash Blossom; Fuwalos
+opp_hand: Pot of Greed; Cyber Dragon; Goblindbergh; Marauding Captain
+start: trif-omni.line
+
+steps:
+end
+opp: activate Pot of Greed
+activate Georgius
+pick Luin
+opp: special Cyber Dragon
+opp: summon Goblindbergh
+opp: activate Goblindbergh
+activate RS
+pick Revolution
+pick Goblindbergh

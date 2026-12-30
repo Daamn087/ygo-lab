@@ -1,6 +1,6 @@
-title: One Spellcaster, River Stormer and Revolution Synchron into Georgius
-deck: ../deck.txt
-hand: Forbidden Spell; Infinite Imperm; Ash Blossom; Fuwalos; Ghost Ogre
+title: One Spellcaster with Revolution Synchron in hand, Trif Gaming's end board
+deck: ../deck-trif.txt
+hand: Forbidden Spell; Revolution; Infinite Imperm; Ash Blossom; Fuwalos
 opp_hand: Goblindbergh; Marauding Captain
 
 steps:
@@ -28,27 +28,28 @@ pick Princess
 pick War Chief
 activate War Chief
 pick Dramatic Rescue
-activate Dramatic Rescue @gy
-pick Forbidden Spell
 activate Tri-Mirror @gy
-pick Faisan
-pick Princess; Forbidden Spell
-special River Stormer
-pick War Chief; Faisan
-activate River Stormer
-pick Faisan
-option hand
-special Clear Wing Synchro
-pick Revolution; Alluring
-activate Revolution @gy
+pick Augusta
+pick Swordmaster; Princess
+activate Augusta
+pick War Chief
+special Solblaze
+pick Revolution; War Chief
 special Prism
-pick River Stormer; Revolution; Clear Wing
+pick Solblaze; Augusta; War Chief
 activate Prism
-pick Luin
+pick RS
+activate Solblaze @gy
+pick Swordmaster; Augusta
+activate Revolution @gy
 special Georgius
-pick Prism; Luin
+pick Prism; Solblaze
+activate Georgius
+pick Luin
+special Zalen
+pick Revolution; Luin
 activate Luin
 pick Georgius
-activate Georgius
-pick Areadbhair
 set Rakshasa
+expect field: RS; Georgius; Zalen; Alluring
+expect set: Dramatic Rescue; Rakshasa
